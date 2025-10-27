@@ -12,154 +12,1074 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>4th Semester Notes Downloads – SVIT / VTU</title>
-
-  <!-- Font Awesome -->
+  <title>4th Semester Notes – SVIT / VTU</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
-  <link rel="stylesheet" href="style.css" />
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #667eea;
+      --secondary: #764ba2;
+      --accent: #f093fb;
+      --dark: #1a1a2e;
+      --light: #ffffff;
+      --success: #10b981;
+      --warning: #f59e0b;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0f0c29;
+      background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+      color: var(--light);
+      overflow-x: hidden;
+      cursor: none;
+      min-height: 100vh;
+    }
+
+    body.light-mode {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: var(--dark);
+    }
+
+    /* Performance-optimized Custom Cursor */
+    .cursor {
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--accent);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.15s ease;
+      will-change: transform;
+    }
+
+    .cursor-follower {
+      width: 40px;
+      height: 40px;
+      border: 2px solid rgba(240, 147, 251, 0.4);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      transition: transform 0.2s ease;
+      will-change: transform;
+    }
+
+    /* Progress Bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--accent), var(--success));
+      z-index: 9997;
+      width: 0%;
+      will-change: width;
+      box-shadow: 0 0 20px rgba(102, 126, 234, 0.8);
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(15, 12, 41, 0.8);
+      backdrop-filter: blur(20px);
+      padding: 1rem 2rem;
+      z-index: 1000;
+      transform: translateY(0);
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: transform;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    body.light-mode .navbar {
+      background: rgba(255, 255, 255, 0.9);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar.hidden {
+      transform: translateY(-100%);
+    }
+
+    .navbar-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      animation: glow 3s ease-in-out infinite;
+    }
+
+    @keyframes glow {
+      0%, 100% { filter: drop-shadow(0 0 5px rgba(102, 126, 234, 0.5)); }
+      50% { filter: drop-shadow(0 0 20px rgba(240, 147, 251, 0.8)); }
+    }
+
+    .nav-controls {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .search-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-bar {
+      padding: 0.7rem 1.2rem 0.7rem 2.8rem;
+      border: 2px solid rgba(102, 126, 234, 0.3);
+      border-radius: 25px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      color: white;
+      outline: none;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      width: 200px;
+      font-size: 0.95rem;
+    }
+
+    body.light-mode .search-bar {
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--dark);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 1rem;
+      color: var(--accent);
+      pointer-events: none;
+    }
+
+    .search-bar:focus {
+      width: 300px;
+      border-color: var(--primary);
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 0 30px rgba(102, 126, 234, 0.3);
+    }
+
+    body.light-mode .search-bar:focus {
+      background: white;
+    }
+
+    .theme-toggle {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      font-size: 1.3rem;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .theme-toggle:hover {
+      transform: rotate(180deg) scale(1.1);
+      box-shadow: 0 6px 30px rgba(102, 126, 234, 0.6);
+    }
+
+    .stats-bar {
+      display: flex;
+      gap: 2rem;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .stat-item i {
+      color: var(--accent);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 120px 2rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 50%;
+      opacity: 0.6;
+      animation: float-particle 20s infinite;
+    }
+
+    @keyframes float-particle {
+      0%, 100% { 
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+      }
+      10% { opacity: 0.6; }
+      90% { opacity: 0.6; }
+      100% { 
+        transform: translateY(-100vh) translateX(100px);
+        opacity: 0;
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+    }
+
+    .hero h1 {
+      font-size: 4.5rem;
+      font-weight: 900;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #fff, var(--accent), #fff);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradient-shift 4s ease infinite, fadeInUp 1s ease;
+      text-shadow: 0 0 80px rgba(240, 147, 251, 0.5);
+    }
+
+    body.light-mode .hero h1 {
+      background: linear-gradient(135deg, var(--dark), var(--primary), var(--dark));
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    @keyframes gradient-shift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      opacity: 0.9;
+      margin-bottom: 2.5rem;
+      animation: fadeInUp 1s ease 0.2s backwards;
+    }
+
+    .hero-badges {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeInUp 1s ease 0.4s backwards;
+    }
+
+    .badge {
+      padding: 0.6rem 1.5rem;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 25px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .badge:hover {
+      background: rgba(102, 126, 234, 0.3);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-20px); }
+      60% { transform: translateY(-10px); }
+    }
+
+    .scroll-indicator i {
+      font-size: 2rem;
+      color: var(--accent);
+      filter: drop-shadow(0 0 10px rgba(240, 147, 251, 0.6));
+    }
+
+    /* Main Content */
+    main {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+      animation: fadeInUp 1s ease;
+    }
+
+    .section-header h2 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 0.7rem 1.5rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid rgba(102, 126, 234, 0.3);
+      border-radius: 25px;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+
+    body.light-mode .filter-btn {
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--dark);
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .subjects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+    }
+
+    /* Optimized Card */
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(50px) scale(0.95);
+      will-change: transform, opacity;
+    }
+
+    body.light-mode .card {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .card.reveal {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .card:hover::before {
+      left: 100%;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+      border-color: var(--primary);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-icon {
+      font-size: 3rem;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover .card-icon {
+      transform: scale(1.2) rotate(5deg);
+    }
+
+    .card h2 {
+      font-size: 1.4rem;
+      color: white;
+      flex: 1;
+    }
+
+    body.light-mode .card h2 {
+      color: var(--dark);
+    }
+
+    .card-badge {
+      padding: 0.3rem 0.8rem;
+      background: linear-gradient(135deg, var(--success), var(--primary));
+      border-radius: 15px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    .pdf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .pdf-card {
+      padding: 0.75rem 0.5rem;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border-radius: 12px;
+      text-align: center;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+      will-change: transform;
+    }
+
+    .pdf-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transform: rotate(45deg);
+      transition: all 0.5s ease;
+    }
+
+    .pdf-card:hover::before {
+      left: 100%;
+    }
+
+    .pdf-card:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 8px 30px rgba(102, 126, 234, 0.5);
+    }
+
+    .pdf-card:active {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    /* Back to Top */
+    .back-to-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+      z-index: 999;
+      will-change: transform, opacity;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-5px) scale(1.1);
+      box-shadow: 0 8px 35px rgba(102, 126, 234, 0.6);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(150%);
+      background: linear-gradient(135deg, var(--success), var(--primary));
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 15px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-weight: 600;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Footer */
+    footer {
+      background: rgba(15, 12, 41, 0.8);
+      backdrop-filter: blur(20px);
+      padding: 2rem;
+      text-align: center;
+      margin-top: 4rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    body.light-mode footer {
+      background: rgba(255, 255, 255, 0.9);
+      border-top: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    footer p {
+      font-size: 1rem;
+      opacity: 0.8;
+    }
+
+    /* Loading Animation */
+    .loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 99999;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+
+    .loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-spinner {
+      width: 60px;
+      height: 60px;
+      border: 4px solid rgba(255, 255, 255, 0.1);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.5rem; }
+      .hero p { font-size: 1.1rem; }
+      .search-bar { width: 150px; }
+      .search-bar:focus { width: 200px; }
+      .subjects { grid-template-columns: 1fr; }
+      .stats-bar { display: none; }
+      .navbar-content { gap: 1rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, ::before, ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
 </head>
 <body>
 
-<!-- ===== HEADER ===== -->
-<header class="hero">
-  <h1>Download 4th Semester Notes</h1>
-  <p>CSE • AI & ML • DS • ISE — Sai Vidya Institute of Technology (VTU)</p>
-  <div class="header-actions">
-    <input type="text" id="searchInput" placeholder="Search PDFs…" class="search-bar">
-    <button id="darkModeToggle">🌙</button>
+  <!-- Loading Screen -->
+  <div class="loader">
+    <div class="loader-spinner"></div>
   </div>
-</header>
 
-<!-- ===== DOWNLOAD CARDS ===== -->
-<main>
-  <section class="subjects">
+  <!-- Custom Cursor -->
+  <div class="cursor"></div>
+  <div class="cursor-follower"></div>
 
-    <!-- ADA -->
-    <div class="card">
-      <i class="fas fa-project-diagram fa-3x"></i>
-      <h2>Analysis & Design of Algorithms (ADA)</h2>
-      <div class="pdf-container">
-        <a href="ADA/ADA-M1.pdf" class="pdf-box" download>Module 1</a>
-        <a href="ADA/ADA-M2.pdf" class="pdf-box" download>Module 2</a>
-        <a href="ADA/ADA-M3.pdf" class="pdf-box" download>Module 3</a>
-        <a href="ADA/ADA-M4.pdf" class="pdf-box" download>Module 4</a>
-        <a href="ADA/ADA-M5.pdf" class="pdf-box" download>Module 5</a>
-        <a href="ADA/ADA-M5A.pdf" class="pdf-box" download>Module 5A</a>
-        <a href="ADA/ADA-PYQ1.pdf" class="pdf-box" download>PYQ 1</a>
-        <a href="ADA/ADA-PYQ2.pdf" class="pdf-box" download>PYQ 2</a>
-        <a href="ADA/ADA-PYQ3.pdf" class="pdf-box" download>PYQ 3</a>
-        <a href="ADA/ADA-QP1.pdf" class="pdf-box" download>QP 1</a>
-        <a href="ADA/ADA-MQP.pdf" class="pdf-box" download>MQP</a>
+  <!-- Progress Bar -->
+  <div class="progress-bar"></div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <i class="fas fa-check-circle"></i>
+    <span>Download started!</span>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-content">
+      <div class="logo">
+        <i class="fas fa-graduation-cap"></i>
+        SVIT Notes
+      </div>
+      
+      <div class="stats-bar">
+        <div class="stat-item">
+          <i class="fas fa-book"></i>
+          <span>6 Subjects</span>
+        </div>
+        <div class="stat-item">
+          <i class="fas fa-file-pdf"></i>
+          <span>51 PDFs</span>
+        </div>
+      </div>
+
+      <div class="nav-controls">
+        <div class="search-wrapper">
+          <i class="fas fa-search search-icon"></i>
+          <input type="text" id="searchInput" class="search-bar" placeholder="Search notes...">
+        </div>
+        <button class="theme-toggle" id="themeToggle">
+          <i class="fas fa-sun"></i>
+        </button>
       </div>
     </div>
+  </nav>
 
-    <!-- AI -->
-    <div class="card">
-      <i class="fas fa-robot fa-3x"></i>
-      <h2>Artificial Intelligence (AI)</h2>
-      <div class="pdf-container">
-        <a href="AI/AI-M1.pdf" class="pdf-box" download>Module 1</a>
-        <a href="AI/AI-M2.pdf" class="pdf-box" download>Module 2</a>
-        <a href="AI/AI-M3.pdf" class="pdf-box" download>Module 3</a>
-        <a href="AI/AI-M4.pdf" class="pdf-box" download>Module 4</a>
-        <a href="AI/AI-M5.pdf" class="pdf-box" download>Module 5</a>
-        <a href="AI/AI-PYQ.pdf" class="pdf-box" download>PYQ</a>
-        <a href="AI/AI-MQP.pdf" class="pdf-box" download>MQP</a>
-        <a href="AI/AI-QPS.pdf" class="pdf-box" download>QPS</a>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="particles" id="particles"></div>
+    
+    <div class="hero-content">
+      <h1>4th Semester Notes</h1>
+      <p>Premium study materials for CSE, AI & ML, DS & ISE streams</p>
+      <div class="hero-badges">
+        <span class="badge"><i class="fas fa-university"></i> Sai Vidya Institute</span>
+        <span class="badge"><i class="fas fa-certificate"></i> VTU Syllabus</span>
+        <span class="badge"><i class="fas fa-download"></i> Free Download</span>
       </div>
     </div>
-
-    <!-- BIOLOGY -->
-    <div class="card">
-      <i class="fas fa-dna fa-3x"></i>
-      <h2>Biology for Engineers</h2>
-      <div class="pdf-container">
-        <a href="BIOLOGY/BIO-IMP-QS.pdf" class="pdf-box" download>Important Questions</a>
-        <a href="BIOLOGY/BIO-M1.pdf" class="pdf-box" download>Module 1</a>
-        <a href="BIOLOGY/BIO-M2.pdf" class="pdf-box" download>Module 2</a>
-        <a href="BIOLOGY/BIO-M3.pdf" class="pdf-box" download>Module 3</a>
-        <a href="BIOLOGY/BIO-M4.pdf" class="pdf-box" download>Module 4</a>
-        <a href="BIOLOGY/BIO-M5.pdf" class="pdf-box" download>Module 5</a>
-        <a href="BIOLOGY/BIO-PYQ.pdf" class="pdf-box" download>PYQ</a>
-      </div>
+    
+    <div class="scroll-indicator">
+      <i class="fas fa-chevron-down"></i>
     </div>
-
-    <!-- DBMS -->
-    <div class="card">
-      <i class="fas fa-database fa-3x"></i>
-      <h2>Database Management Systems (DBMS)</h2>
-      <div class="pdf-container">
-        <a href="DBMS/DBMS-M1.pdf" class="pdf-box" download>Module 1</a>
-        <a href="DBMS/DBMS-M2.pdf" class="pdf-box" download>Module 2</a>
-        <a href="DBMS/DBMS-M3.pdf" class="pdf-box" download>Module 3</a>
-        <a href="DBMS/DBMS-M4.pdf" class="pdf-box" download>Module 4</a>
-        <a href="DBMS/DBMS-M5.pdf" class="pdf-box" download>Module 5</a>
-        <a href="DBMS/DBMS-M5-QB.pdf" class="pdf-box" download>Module 5 QB</a>
-        <a href="DBMS/DBMS-PYQ.pdf" class="pdf-box" download>PYQ</a>
-        <a href="DBMS/DBMS-MQP.pdf" class="pdf-box" download>MQP</a>
-      </div>
-    </div>
-
-    <!-- DMS -->
-    <div class="card">
-      <i class="fas fa-calculator fa-3x"></i>
-      <h2>Discrete Mathematical Structures (DMS)</h2>
-      <div class="pdf-container">
-        <a href="DMS/DMS-M1.pdf" class="pdf-box" download>Module 1</a>
-        <a href="DMS/DMS-M2.pdf" class="pdf-box" download>Module 2</a>
-        <a href="DMS/DMS-M3.pdf" class="pdf-box" download>Module 3</a>
-        <a href="DMS/DMS-M4.pdf" class="pdf-box" download>Module 4</a>
-        <a href="DMS/DMS-PYQ.pdf" class="pdf-box" download>PYQ 1</a>
-        <a href="DMS/DMS-PYQ2.pdf" class="pdf-box" download>PYQ 2</a>
-        <a href="DMS/DMS-PYQ3.pdf" class="pdf-box" download>PYQ 3</a>
-        <a href="DMS/DMS-MQP.pdf" class="pdf-box" download>MQP</a>
-        <a href="DMS/DMS-MPQ-S.pdf" class="pdf-box" download>MPQ-S</a>
-      </div>
-    </div>
-
-    <!-- UHV -->
-    <div class="card">
-      <i class="fas fa-heart fa-3x"></i>
-      <h2>Universal Human Values (UHV)</h2>
-      <div class="pdf-container">
-        <a href="UHV/BUHK408.pdf" class="pdf-box" download>Module Notes</a>
-        <a href="UHV/BUHK408-regular-paper.pdf" class="pdf-box" download>Regular Paper</a>
-        <a href="UHV/UHV-IMP.pdf" class="pdf-box" download>Important</a>
-        <a href="UHV/UHV-MOD-1.pdf" class="pdf-box" download>Module 1</a>
-        <a href="UHV/UHV-MOD-2.pdf" class="pdf-box" download>Module 2</a>
-        <a href="UHV/UHV-MOD-3.pdf" class="pdf-box" download>Module 3</a>
-        <a href="UHV/UHV-MOD-4.pdf" class="pdf-box" download>Module 4</a>
-        <a href="UHV/UHV-MOD-5.pdf" class="pdf-box" download>Module 5</a>
-      </div>
-    </div>
-
   </section>
-</main>
 
-<!-- ===== FOOTER ===== -->
-<footer>
-  <p style="font-size:0.95rem; text-align:center; color:#666;"> Crafted With Care ❤ | ✉️ hamidbinaejaz@gmail.com </p>
-</footer>
+  <!-- Main Content -->
+  <main>
+    <div class="section-header">
+      <h2>Choose Your Subject</h2>
+      <p>All modules, PYQs, and question papers in one place</p>
+    </div>
 
-<!-- ===== SCRIPTS ===== -->
-<script>
-  // Dark Mode toggle
-  const darkModeBtn = document.getElementById('darkModeToggle');
-  darkModeBtn.addEventListener('click', () => {
-    document.body.classList.toggle('dark-mode');
-    darkModeBtn.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
-  });
+    <div class="filter-tabs">
+      <button class="filter-btn active" data-filter="all">All Subjects</button>
+      <button class="filter-btn" data-filter="core">Core</button>
+      <button class="filter-btn" data-filter="elective">Elective</button>
+    </div>
 
-  // Search filter
-  const searchInput = document.getElementById('searchInput');
-  const pdfBoxes = document.querySelectorAll('.pdf-box');
-  searchInput.addEventListener('input', () => {
-    const filter = searchInput.value.toLowerCase();
-    pdfBoxes.forEach(box => {
-      box.style.display = box.textContent.toLowerCase().includes(filter) ? 'inline-block' : 'none';
+    <section class="subjects">
+
+      <!-- ADA -->
+      <div class="card" data-category="core">
+        <div class="card-header">
+          <i class="fas fa-project-diagram card-icon"></i>
+          <h2>Analysis & Design of Algorithms</h2>
+          <span class="card-badge">11 Files</span>
+        </div>
+        <div class="pdf-grid">
+          <a href="ADA/ADA-M1.pdf" class="pdf-card" download>Module 1</a>
+          <a href="ADA/ADA-M2.pdf" class="pdf-card" download>Module 2</a>
+          <a href="ADA/ADA-M3.pdf" class="pdf-card" download>Module 3</a>
+          <a href="ADA/ADA-M4.pdf" class="pdf-card" download>Module 4</a>
+          <a href="ADA/ADA-M5.pdf" class="pdf-card" download>Module 5</a>
+          <a href="ADA/ADA-M5A.pdf" class="pdf-card" download>Module 5A</a>
+          <a href="ADA/ADA-PYQ1.pdf" class="pdf-card" download>PYQ 1</a>
+          <a href="ADA/ADA-PYQ2.pdf" class="pdf-card" download>PYQ 2</a>
+          <a href="ADA/ADA-PYQ3.pdf" class="pdf-card" download>PYQ 3</a>
+          <a href="ADA/ADA-QP1.pdf" class="pdf-card" download>QP 1</a>
+          <a href="ADA/ADA-MQP.pdf" class="pdf-card" download>MQP</a>
+        </div>
+      </div>
+
+      <!-- AI -->
+      <div class="card" data-category="core">
+        <div class="card-header">
+          <i class="fas fa-robot card-icon"></i>
+          <h2>Artificial Intelligence</h2>
+          <span class="card-badge">8 Files</span>
+        </div>
+        <div class="pdf-grid">
+          <a href="AI/AI-M1.pdf" class="pdf-card" download>Module 1</a>
+          <a href="AI/AI-M2.pdf" class="pdf-card" download>Module 2</a>
+          <a href="AI/AI-M3.pdf" class="pdf-card" download>Module 3</a>
+          <a href="AI/AI-M4.pdf" class="pdf-card" download>Module 4</a>
+          <a href="AI/AI-M5.pdf" class="pdf-card" download>Module 5</a>
+          <a href="AI/AI-PYQ.pdf" class="pdf-card" download>PYQ</a>
+          <a href="AI/AI-MQP.pdf" class="pdf-card" download>MQP</a>
+          <a href="AI/AI-QPS.pdf" class="pdf-card" download>QPS</a>
+        </div>
+      </div>
+
+      <!-- Biology -->
+      <div class="card" data-category="elective">
+        <div class="card-header">
+          <i class="fas fa-dna card-icon"></i>
+          <h2>Biology for Engineers</h2>
+          <span class="card-badge">7 Files</span>
+        </div>
+        <div class="pdf-grid">
+          <a href="BIOLOGY/BIO-IMP-QS.pdf" class="pdf-card" download>Important Q</a>
+          <a href="BIOLOGY/BIO-M1.pdf" class="pdf-card" download>Module 1</a>
+          <a href="BIOLOGY/BIO-M2.pdf" class="pdf-card" download>Module 2</a>
+          <a href="BIOLOGY/BIO-M3.pdf" class="pdf-card" download>Module 3</a>
+          <a href="BIOLOGY/BIO-M4.pdf" class="pdf-card" download>Module 4</a>
+          <a href="BIOLOGY/BIO-M5.pdf" class="pdf-card" download>Module 5</a>
+          <a href="BIOLOGY/BIO-PYQ.pdf" class="pdf-card" download>PYQ</a>
+        </div>
+      </div>
+
+      <!-- DBMS -->
+      <div class="card" data-category="core">
+        <div class="card-header">
+          <i class="fas fa-database card-icon"></i>
+          <h2>Database Management Systems</h2>
+          <span class="card-badge">8 Files</span>
+        </div>
+        <div class="pdf-grid">
+          <a href="DBMS/DBMS-M1.pdf" class="pdf-card" download>Module 1</a>
+          <a href="DBMS/DBMS-M2.pdf" class="pdf-card" download>Module 2</a>
+          <a href="DBMS/DBMS-M3.pdf" class="pdf-card" download>Module 3</a>
+          <a href="DBMS/DBMS-M4.pdf" class="pdf-card" download>Module 4</a>
+          <a href="DBMS/DBMS-M5.pdf" class="pdf-card" download>Module 5</a>
+          <a href="DBMS/DBMS-M5-QB.pdf" class="pdf-card" download>M5 QB</a>
+          <a href="DBMS/DBMS-PYQ.pdf" class="pdf-card" download>PYQ</a>
+          <a href="DBMS/DBMS-MQP.pdf" class="pdf-card" download>MQP</a>
+        </div>
+      </div>
+
+      <!-- DMS -->
+      <div class="card" data-category="core">
+        <div class="card-header">
+          <i class="fas fa-calculator card-icon"></i>
+          <h2>Discrete Mathematical Structures</h2>
+          <span class="card-badge">9 Files</span>
+        </div>
+        <div class="pdf-grid">
+          <a href="DMS/DMS-M1.pdf" class="pdf-card" download>Module 1</a>
+          <a href="DMS/DMS-M2.pdf" class="pdf-card" download>Module 2</a>
+          <a href="DMS/DMS-M3.pdf" class="pdf-card" download>Module 3</a>
+          <a href="DMS/DMS-M4.pdf" class="pdf-card" download>Module 4</a>
+          <a href="DMS/DMS-PYQ.pdf" class="pdf-card" download>PYQ 1</a>
+          <a href="DMS/DMS-PYQ2.pdf" class="pdf-card" download>PYQ 2</a>
+          <a href="DMS/DMS-PYQ3.pdf" class="pdf-card" download>PYQ 3</a>
+          <a href="DMS/DMS-MQP.pdf" class="pdf-card" download>MQP</a>
+          <a href="DMS/DMS-MPQ-S.pdf" class="pdf-card" download>MPQ-S</a>
+        </div>
+      </div>
+
+      <!-- UHV -->
+      <div class="card" data-category="elective">
+        <div class="card-header">
+          <i class="fas fa-heart card-icon"></i>
+          <h2>Universal Human Values</h2>
+          <span class="card-badge">8 Files</span>
+        </div>
+        <div class="pdf-grid">
+          <a href="UHV/BUHK408.pdf" class="pdf-card" download>Module Notes</a>
+          <a href="UHV/BUHK408-regular-paper.pdf" class="pdf-card" download>Regular Paper</a>
+          <a href="UHV/UHV-IMP.pdf" class="pdf-card" download>Important</a>
+          <a href="UHV/UHV-MOD-1.pdf" class="pdf-card" download>Module 1</a>
+          <a href="UHV/UHV-MOD-2.pdf" class="pdf-card" download>Module 2</a>
+          <a href="UHV/UHV-MOD-3.pdf" class="pdf-card" download>Module 3</a>
+          <a href="UHV/UHV-MOD-4.pdf" class="pdf-card" download>Module 4</a>
+          <a href="UHV/UHV-MOD-5.pdf" class="pdf-card" download>Module 5</a>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>Crafted With Care ❤️ | ✉️ hamidbinaejaz@gmail.com | © 2025 SVIT</p>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" id="backToTop">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <script>
+    // Performance optimized - Use RAF for smooth animations
+    let cursorX = 0, cursorY = 0;
+    let followerX = 0, followerY = 0;
+    const cursor = document.querySelector('.cursor');
+    const follower = document.querySelector('.cursor-follower');
+
+    document.addEventListener('mousemove', (e) => {
+      cursorX = e.clientX;
+      cursorY = e.clientY;
     });
-  });
-</script>
+
+    function animateCursor() {
+      cursor.style.transform = `translate(${cursorX}px, ${cursorY}px)`;
+      
+      followerX += (cursorX - followerX) * 0.1;
+      followerY += (cursorY - followerY) * 0.1;
+      follower.style.transform = `translate(${followerX}px, ${followerY}px)`;
+      
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    // Progress Bar - Optimized
+    let ticking = false;
+    function updateProgress() {
+      const scrollPercentage = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+      document.querySelector('.progress-bar').style.width = scrollPercentage + '%';
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(updateProgress);
+        ticking = true;
+      }
+    });
+
+    // Auto-hide Navbar - Optimized
+    let lastScroll = 0;
+    const navbar = document.querySelector('.navbar');
+
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.scrollY;
+      if (currentScroll > lastScroll && currentScroll > 100) {
+        navbar.classList.add('hidden');
+      } else {
+        navbar.classList.remove('hidden');
+      }
+      lastScroll = currentScroll;
+    }, { passive: true });
+
+    // Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = themeToggle.querySelector('i');
+    
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('light-mode');
+      const isLight = document.body.classList.contains('light-mode');
+      themeIcon.className = isLight ? 'fas fa-moon' : 'fas fa-sun';
+    });
+
+    // Scroll Reveal - Intersection Observer
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('reveal');
+          }, index * 100);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.card').forEach(card => observer.observe(card));
+
+    // Back to Top
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      backToTop.classList.toggle('visible', window.scrollY > 300);
+    }, { passive: true });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Search Functionality - Optimized
+    const searchInput = document.getElementById('searchInput');
+    const cards = document.querySelectorAll('.card');
+    const pdfCards = document.querySelectorAll('.pdf-card');
+
+    let searchTimeout;
+    searchInput.addEventListener('input', (e) => {
+      clearTimeout(searchTimeout);
+      searchTimeout = setTimeout(() => {
+        const searchTerm = e.target.value.toLowerCase().trim();
+        
+        if (searchTerm === '') {
+          pdfCards.forEach(card => card.style.display = '');
+          cards.forEach(card => card.style.display = '');
+          return;
+        }
+
+        pdfCards.forEach(card => {
+          const text = card.textContent.toLowerCase();
+          card.style.display = text.includes(searchTerm) ? '' : 'none';
+        });
+
+        cards.forEach(card => {
+          const visiblePdfs = Array.from(card.querySelectorAll('.pdf-card')).filter(p => p.style.display !== 'none');
+          card.style.display = visiblePdfs.length > 0 ? '' : 'none';
+        });
+      }, 200);
+    });
+
+    // Filter Tabs
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          if (filter === 'all') {
+            card.style.display = '';
+          } else {
+            card.style.display = card.dataset.category === filter ? '' : 'none';
+          }
+        });
+      });
+    });
+
+    // Toast Notification on Download
+    const toast = document.getElementById('toast');
+    pdfCards.forEach(card => {
+      card.addEventListener('click', () => {
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2000);
+      });
+    });
+
+    // Cursor effects on hover
+    const interactiveElements = document.querySelectorAll('a, button, .pdf-card');
+    interactiveElements.forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.transform = `translate(${cursorX}px, ${cursorY}px) scale(1.5)`;
+        follower.style.transform = `translate(${followerX}px, ${followerY}px) scale(1.5)`;
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.transform = `translate(${cursorX}px, ${cursorY}px) scale(1)`;
+        follower.style.transform = `translate(${followerX}px, ${followerY}px) scale(1)`;
+      });
+    });
+
+    // Particles Generation
+    const particlesContainer = document.getElementById('particles');
+    for (let i = 0; i < 30; i++) {
+      const particle = document.createElement('div');
+      particle.className = 'particle';
+      particle.style.left = Math.random() * 100 + '%';
+      particle.style.animationDelay = Math.random() * 20 + 's';
+      particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+      particlesContainer.appendChild(particle);
+    }
+
+    // Loading Screen
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.querySelector('.loader').classList.add('hidden');
+      }, 500);
+    });
+
+    // Disable cursor on mobile
+    if ('ontouchstart' in window) {
+      cursor.style.display = 'none';
+      follower.style.display = 'none';
+      document.body.style.cursor = 'auto';
+    }
+  </script>
 
 </body>
 </html>
+
+
