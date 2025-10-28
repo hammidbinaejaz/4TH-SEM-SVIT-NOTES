@@ -26,15 +26,18 @@
       --primary: #667eea;
       --secondary: #764ba2;
       --accent: #f093fb;
-      --dark: #1a1a2e;
-      --light: #ffffff;
       --success: #10b981;
       --warning: #f59e0b;
+      --dark: #0f0c29;
+      --light: #ffffff;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: #0f0c29;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
       background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
       color: var(--light);
       overflow-x: hidden;
@@ -44,45 +47,62 @@
 
     body.light-mode {
       background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      color: var(--dark);
     }
 
-    /* Performance-optimized Custom Cursor */
-    .cursor {
-      width: 20px;
-      height: 20px;
-      border: 2px solid var(--accent);
-      border-radius: 50%;
+    /* Ultra-smooth Custom Cursor */
+    .cursor, .cursor-dot {
       position: fixed;
       pointer-events: none;
-      z-index: 9999;
-      transition: transform 0.15s ease;
-      will-change: transform;
+      z-index: 99999;
+      mix-blend-mode: difference;
     }
 
-    .cursor-follower {
+    .cursor {
       width: 40px;
       height: 40px;
-      border: 2px solid rgba(240, 147, 251, 0.4);
+      border: 2px solid #fff;
       border-radius: 50%;
-      position: fixed;
-      pointer-events: none;
-      z-index: 9998;
-      transition: transform 0.2s ease;
-      will-change: transform;
+      transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .cursor-dot {
+      width: 8px;
+      height: 8px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform 0.1s ease;
+    }
+
+    .cursor.expand {
+      transform: scale(2);
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--accent);
     }
 
     /* Progress Bar */
-    .progress-bar {
+    .progress-container {
       position: fixed;
       top: 0;
       left: 0;
-      height: 3px;
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      z-index: 99998;
+    }
+
+    .progress-bar {
+      height: 100%;
       background: linear-gradient(90deg, var(--primary), var(--accent), var(--success));
-      z-index: 9997;
+      background-size: 200% 100%;
       width: 0%;
-      will-change: width;
+      transition: width 0.1s ease-out;
+      animation: shimmer 2s linear infinite;
       box-shadow: 0 0 20px rgba(102, 126, 234, 0.8);
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
     }
 
     /* Navbar */
@@ -91,102 +111,104 @@
       top: 0;
       left: 0;
       right: 0;
-      background: rgba(15, 12, 41, 0.8);
-      backdrop-filter: blur(20px);
-      padding: 1rem 2rem;
-      z-index: 1000;
-      transform: translateY(0);
-      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      will-change: transform;
-      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+      background: rgba(15, 12, 41, 0.7);
+      backdrop-filter: blur(30px) saturate(180%);
+      -webkit-backdrop-filter: blur(30px) saturate(180%);
+      padding: 1.2rem 2rem;
+      z-index: 9999;
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), background 0.3s ease;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     body.light-mode .navbar {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.8);
       border-bottom: 1px solid rgba(0, 0, 0, 0.1);
     }
 
-    .navbar.hidden {
-      transform: translateY(-100%);
+    .navbar.scrolled {
+      background: rgba(15, 12, 41, 0.95);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
     }
 
-    .navbar-content {
+    .navbar.hidden {
+      transform: translateY(-120%);
+    }
+
+    .nav-wrapper {
       max-width: 1400px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 2rem;
-      flex-wrap: wrap;
     }
 
     .logo {
-      font-size: 1.5rem;
-      font-weight: 800;
+      font-size: 1.6rem;
+      font-weight: 900;
       background: linear-gradient(135deg, var(--primary), var(--accent));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       display: flex;
       align-items: center;
-      gap: 0.5rem;
-      animation: glow 3s ease-in-out infinite;
+      gap: 0.6rem;
+      letter-spacing: -0.5px;
     }
 
-    @keyframes glow {
-      0%, 100% { filter: drop-shadow(0 0 5px rgba(102, 126, 234, 0.5)); }
-      50% { filter: drop-shadow(0 0 20px rgba(240, 147, 251, 0.8)); }
+    .logo i {
+      font-size: 2rem;
+      filter: drop-shadow(0 0 10px rgba(102, 126, 234, 0.6));
     }
 
-    .nav-controls {
+    .nav-actions {
       display: flex;
       gap: 1rem;
       align-items: center;
     }
 
-    .search-wrapper {
+    .search-box {
       position: relative;
       display: flex;
       align-items: center;
     }
 
-    .search-bar {
-      padding: 0.7rem 1.2rem 0.7rem 2.8rem;
-      border: 2px solid rgba(102, 126, 234, 0.3);
-      border-radius: 25px;
-      background: rgba(255, 255, 255, 0.05);
-      backdrop-filter: blur(10px);
-      color: white;
-      outline: none;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      width: 200px;
-      font-size: 0.95rem;
+    .search-icon {
+      position: absolute;
+      left: 1.2rem;
+      color: rgba(255, 255, 255, 0.6);
+      pointer-events: none;
+      transition: color 0.3s ease;
     }
 
-    body.light-mode .search-bar {
+    .search-input {
+      padding: 0.8rem 1.2rem 0.8rem 3rem;
+      border: 2px solid transparent;
+      border-radius: 50px;
+      background: rgba(255, 255, 255, 0.05);
+      color: white;
+      outline: none;
+      font-size: 0.95rem;
+      width: 200px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body.light-mode .search-input {
       background: rgba(255, 255, 255, 0.9);
       color: var(--dark);
     }
 
-    .search-icon {
-      position: absolute;
-      left: 1rem;
-      color: var(--accent);
-      pointer-events: none;
-    }
-
-    .search-bar:focus {
-      width: 300px;
-      border-color: var(--primary);
+    .search-input:focus {
+      width: 320px;
       background: rgba(255, 255, 255, 0.1);
-      box-shadow: 0 0 30px rgba(102, 126, 234, 0.3);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1), 0 10px 30px rgba(102, 126, 234, 0.2);
     }
 
-    body.light-mode .search-bar:focus {
-      background: white;
+    .search-input:focus + .search-icon {
+      color: var(--accent);
     }
 
-    .theme-toggle {
+    .theme-btn {
       width: 50px;
       height: 50px;
       border-radius: 50%;
@@ -195,36 +217,35 @@
       color: white;
       font-size: 1.3rem;
       cursor: pointer;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+      position: relative;
+      overflow: hidden;
     }
 
-    .theme-toggle:hover {
-      transform: rotate(180deg) scale(1.1);
-      box-shadow: 0 6px 30px rgba(102, 126, 234, 0.6);
+    .theme-btn::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+      transform: scale(0);
+      transition: transform 0.5s ease;
     }
 
-    .stats-bar {
-      display: flex;
-      gap: 2rem;
-      font-size: 0.9rem;
-      opacity: 0.9;
+    .theme-btn:hover::before {
+      transform: scale(1);
     }
 
-    .stat-item {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
+    .theme-btn:hover {
+      transform: rotate(180deg) scale(1.15);
+      box-shadow: 0 8px 35px rgba(102, 126, 234, 0.6);
     }
 
-    .stat-item i {
-      color: var(--accent);
-    }
-
-    /* Hero Section */
+    /* Hero */
     .hero {
       min-height: 100vh;
       display: flex;
@@ -232,12 +253,12 @@
       justify-content: center;
       align-items: center;
       text-align: center;
-      padding: 120px 2rem 2rem;
+      padding: 140px 2rem 3rem;
       position: relative;
       overflow: hidden;
     }
 
-    .particles {
+    .hero-bg {
       position: absolute;
       top: 0;
       left: 0;
@@ -247,95 +268,80 @@
       pointer-events: none;
     }
 
-    .particle {
+    .orb {
       position: absolute;
-      width: 4px;
-      height: 4px;
-      background: var(--accent);
       border-radius: 50%;
-      opacity: 0.6;
-      animation: float-particle 20s infinite;
+      filter: blur(80px);
+      opacity: 0.5;
+      animation: float 20s ease-in-out infinite;
     }
 
-    @keyframes float-particle {
-      0%, 100% { 
-        transform: translateY(0) translateX(0);
-        opacity: 0;
+    .orb-1 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(102, 126, 234, 0.6) 0%, transparent 70%);
+      top: -200px;
+      right: -200px;
+      animation-delay: 0s;
+    }
+
+    .orb-2 {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(240, 147, 251, 0.5) 0%, transparent 70%);
+      bottom: -150px;
+      left: -150px;
+      animation-delay: 3s;
+    }
+
+    .orb-3 {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(118, 75, 162, 0.4) 0%, transparent 70%);
+      top: 40%;
+      left: 50%;
+      animation-delay: 6s;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translate(0, 0) scale(1);
       }
-      10% { opacity: 0.6; }
-      90% { opacity: 0.6; }
-      100% { 
-        transform: translateY(-100vh) translateX(100px);
-        opacity: 0;
+      33% {
+        transform: translate(30px, -40px) scale(1.1);
+      }
+      66% {
+        transform: translate(-30px, 30px) scale(0.9);
       }
     }
 
     .hero-content {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       max-width: 900px;
     }
 
     .hero h1 {
-      font-size: 4.5rem;
+      font-size: 5rem;
       font-weight: 900;
-      margin-bottom: 1rem;
-      background: linear-gradient(135deg, #fff, var(--accent), #fff);
-      background-size: 200% 200%;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, #fff 0%, var(--accent) 50%, #fff 100%);
+      background-size: 200% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: gradient-shift 4s ease infinite, fadeInUp 1s ease;
-      text-shadow: 0 0 80px rgba(240, 147, 251, 0.5);
+      animation: textShine 3s linear infinite, fadeUp 1s ease;
+      letter-spacing: -2px;
+      line-height: 1.1;
     }
 
-    body.light-mode .hero h1 {
-      background: linear-gradient(135deg, var(--dark), var(--primary), var(--dark));
-      background-size: 200% 200%;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    @keyframes textShine {
+      to { background-position: 200% center; }
     }
 
-    @keyframes gradient-shift {
-      0%, 100% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-    }
-
-    .hero p {
-      font-size: 1.3rem;
-      opacity: 0.9;
-      margin-bottom: 2.5rem;
-      animation: fadeInUp 1s ease 0.2s backwards;
-    }
-
-    .hero-badges {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      flex-wrap: wrap;
-      animation: fadeInUp 1s ease 0.4s backwards;
-    }
-
-    .badge {
-      padding: 0.6rem 1.5rem;
-      background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(10px);
-      border-radius: 25px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      font-size: 0.9rem;
-      font-weight: 600;
-      transition: all 0.3s ease;
-    }
-
-    .badge:hover {
-      background: rgba(102, 126, 234, 0.3);
-      transform: translateY(-3px);
-      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
-    }
-
-    @keyframes fadeInUp {
+    @keyframes fadeUp {
       from {
         opacity: 0;
-        transform: translateY(30px);
+        transform: translateY(40px);
       }
       to {
         opacity: 1;
@@ -343,9 +349,60 @@
       }
     }
 
-    .scroll-indicator {
+    .hero p {
+      font-size: 1.4rem;
+      opacity: 0.9;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 1s ease 0.2s backwards;
+      font-weight: 300;
+    }
+
+    .hero-tags {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp 1s ease 0.4s backwards;
+    }
+
+    .tag {
+      padding: 0.8rem 1.8rem;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tag::before {
+      content: '';
       position: absolute;
-      bottom: 2rem;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .tag:hover::before {
+      left: 100%;
+    }
+
+    .tag:hover {
+      background: rgba(102, 126, 234, 0.3);
+      border-color: var(--primary);
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 10px 40px rgba(102, 126, 234, 0.4);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 3rem;
       animation: bounce 2s infinite;
     }
 
@@ -355,208 +412,287 @@
       60% { transform: translateY(-10px); }
     }
 
-    .scroll-indicator i {
+    .scroll-hint i {
       font-size: 2rem;
       color: var(--accent);
-      filter: drop-shadow(0 0 10px rgba(240, 147, 251, 0.6));
+      filter: drop-shadow(0 0 15px rgba(240, 147, 251, 0.8));
     }
 
-    /* Main Content */
+    /* Main */
     main {
       max-width: 1400px;
       margin: 0 auto;
-      padding: 4rem 2rem;
+      padding: 5rem 2rem;
+      position: relative;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-title h2 {
+      font-size: 3rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title p {
+      font-size: 1.2rem;
+      opacity: 0.8;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-chip {
+      padding: 0.7rem 1.8rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid rgba(102, 126, 234, 0.3);
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      font-weight: 600;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .filter-chip::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(102, 126, 234, 0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.5s ease, height 0.5s ease;
+    }
+
+    .filter-chip:hover::before, .filter-chip.active::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .filter-chip span {
       position: relative;
       z-index: 1;
     }
 
-    .section-header {
-      text-align: center;
-      margin-bottom: 3rem;
-      animation: fadeInUp 1s ease;
-    }
-
-    .section-header h2 {
-      font-size: 2.5rem;
-      margin-bottom: 0.5rem;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .filter-tabs {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      margin-bottom: 2rem;
-      flex-wrap: wrap;
-    }
-
-    .filter-btn {
-      padding: 0.7rem 1.5rem;
-      background: rgba(255, 255, 255, 0.05);
-      border: 2px solid rgba(102, 126, 234, 0.3);
-      border-radius: 25px;
-      color: white;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      font-weight: 600;
-    }
-
-    body.light-mode .filter-btn {
-      background: rgba(255, 255, 255, 0.7);
-      color: var(--dark);
-    }
-
-    .filter-btn:hover, .filter-btn.active {
+    .filter-chip:hover, .filter-chip.active {
       background: linear-gradient(135deg, var(--primary), var(--secondary));
-      border-color: var(--primary);
-      transform: translateY(-2px);
-      box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+      border-color: transparent;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(102, 126, 234, 0.5);
     }
 
-    .subjects {
+    .subjects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-      gap: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 2.5rem;
     }
 
-    /* Optimized Card */
-    .card {
-      background: rgba(255, 255, 255, 0.05);
+    /* Card - Ultra Premium */
+    .subject-card {
+      background: rgba(255, 255, 255, 0.03);
       backdrop-filter: blur(20px);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 20px;
-      padding: 2rem;
-      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 24px;
+      padding: 2.5rem;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
       position: relative;
       overflow: hidden;
       opacity: 0;
-      transform: translateY(50px) scale(0.95);
-      will-change: transform, opacity;
+      transform: translateY(60px) scale(0.9);
     }
 
-    body.light-mode .card {
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid rgba(0, 0, 0, 0.1);
+    body.light-mode .subject-card {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(0, 0, 0, 0.05);
     }
 
-    .card.reveal {
+    .subject-card.reveal {
       opacity: 1;
       transform: translateY(0) scale(1);
     }
 
-    .card::before {
+    .subject-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .subject-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .subject-card::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(102, 126, 234, 0.1) 0%, transparent 70%);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s ease, height 0.6s ease;
+    }
+
+    .subject-card:hover::after {
+      width: 600px;
+      height: 600px;
+    }
+
+    .subject-card:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 25px 70px rgba(102, 126, 234, 0.4);
+      border-color: rgba(102, 126, 234, 0.5);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-icon {
+      font-size: 3.5rem;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      filter: drop-shadow(0 4px 10px rgba(102, 126, 234, 0.3));
+    }
+
+    .subject-card:hover .card-icon {
+      transform: scale(1.2) rotate(-10deg);
+      filter: drop-shadow(0 8px 20px rgba(102, 126, 234, 0.6));
+    }
+
+    .file-count {
+      padding: 0.5rem 1rem;
+      background: linear-gradient(135deg, var(--success), var(--primary));
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: white;
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .card-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      color: white;
+      position: relative;
+      z-index: 1;
+    }
+
+    body.light-mode .card-title {
+      color: var(--dark);
+    }
+
+    .pdf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 0.9rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .pdf-link {
+      padding: 1rem 0.7rem;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: white;
+      border-radius: 14px;
+      text-align: center;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+    }
+
+    .pdf-link::before {
       content: '';
       position: absolute;
       top: 0;
       left: -100%;
       width: 100%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-      transition: left 0.5s ease;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+      transition: left 0.6s ease;
     }
 
-    .card:hover::before {
+    .pdf-link:hover::before {
       left: 100%;
     }
 
-    .card:hover {
-      transform: translateY(-10px) scale(1.02);
-      box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
-      border-color: var(--primary);
-    }
-
-    .card-header {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .card-icon {
-      font-size: 3rem;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      transition: transform 0.3s ease;
-    }
-
-    .card:hover .card-icon {
-      transform: scale(1.2) rotate(5deg);
-    }
-
-    .card h2 {
-      font-size: 1.4rem;
-      color: white;
-      flex: 1;
-    }
-
-    body.light-mode .card h2 {
-      color: var(--dark);
-    }
-
-    .card-badge {
-      padding: 0.3rem 0.8rem;
-      background: linear-gradient(135deg, var(--success), var(--primary));
-      border-radius: 15px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: white;
-    }
-
-    .pdf-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-      gap: 0.75rem;
-    }
-
-    .pdf-card {
-      padding: 0.75rem 0.5rem;
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      color: white;
-      border-radius: 12px;
-      text-align: center;
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 600;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
-      will-change: transform;
-    }
-
-    .pdf-card::before {
-      content: '';
+    .pdf-link::after {
+      content: '\f019';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
       position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-      transform: rotate(45deg);
-      transition: all 0.5s ease;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      font-size: 1.5rem;
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
-    .pdf-card:hover::before {
-      left: 100%;
+    .pdf-link:hover::after {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 0.3;
     }
 
-    .pdf-card:hover {
-      transform: translateY(-5px) scale(1.05);
-      box-shadow: 0 8px 30px rgba(102, 126, 234, 0.5);
+    .pdf-link:hover {
+      transform: translateY(-6px) scale(1.08);
+      box-shadow: 0 12px 35px rgba(102, 126, 234, 0.6);
+      background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
     }
 
-    .pdf-card:active {
-      transform: translateY(-2px) scale(1.02);
+    .pdf-link:active {
+      transform: translateY(-3px) scale(1.03);
     }
 
     /* Back to Top */
-    .back-to-top {
+    .back-top {
       position: fixed;
-      bottom: 2rem;
-      right: 2rem;
+      bottom: 2.5rem;
+      right: 2.5rem;
       width: 60px;
       height: 60px;
       border-radius: 50%;
@@ -567,52 +703,60 @@
       cursor: pointer;
       opacity: 0;
       visibility: hidden;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
-      z-index: 999;
-      will-change: transform, opacity;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+      z-index: 9998;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .back-to-top.visible {
+    .back-top.visible {
       opacity: 1;
       visibility: visible;
     }
 
-    .back-to-top:hover {
-      transform: translateY(-5px) scale(1.1);
-      box-shadow: 0 8px 35px rgba(102, 126, 234, 0.6);
+    .back-top:hover {
+      transform: translateY(-8px) scale(1.15) rotate(360deg);
+      box-shadow: 0 15px 45px rgba(102, 126, 234, 0.7);
     }
 
-    /* Toast Notification */
+    /* Toast */
     .toast {
       position: fixed;
-      bottom: 2rem;
+      bottom: 2.5rem;
       left: 50%;
-      transform: translateX(-50%) translateY(150%);
+      transform: translateX(-50%) translateY(150px);
       background: linear-gradient(135deg, var(--success), var(--primary));
       color: white;
-      padding: 1rem 2rem;
-      border-radius: 15px;
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      z-index: 10000;
+      padding: 1.2rem 2.5rem;
+      border-radius: 50px;
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 99999;
       display: flex;
       align-items: center;
-      gap: 0.8rem;
+      gap: 1rem;
       font-weight: 600;
+      font-size: 1rem;
+      backdrop-filter: blur(10px);
     }
 
     .toast.show {
       transform: translateX(-50%) translateY(0);
     }
 
+    .toast i {
+      font-size: 1.3rem;
+    }
+
     /* Footer */
     footer {
       background: rgba(15, 12, 41, 0.8);
-      backdrop-filter: blur(20px);
-      padding: 2rem;
+      backdrop-filter: blur(30px);
+      padding: 3rem 2rem;
       text-align: center;
-      margin-top: 4rem;
+      margin-top: 6rem;
       border-top: 1px solid rgba(255, 255, 255, 0.1);
     }
 
@@ -622,11 +766,21 @@
     }
 
     footer p {
-      font-size: 1rem;
+      font-size: 1.1rem;
       opacity: 0.8;
     }
 
-    /* Loading Animation */
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    footer a:hover {
+      color: var(--primary);
+    }
+
+    /* Loading */
     .loader {
       position: fixed;
       top: 0;
@@ -637,22 +791,22 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 99999;
+      z-index: 999999;
       transition: opacity 0.5s ease, visibility 0.5s ease;
     }
 
-    .loader.hidden {
+    .loader.hide {
       opacity: 0;
       visibility: hidden;
     }
 
-    .loader-spinner {
-      width: 60px;
-      height: 60px;
-      border: 4px solid rgba(255, 255, 255, 0.1);
+    .spinner {
+      width: 70px;
+      height: 70px;
+      border: 5px solid rgba(255, 255, 255, 0.1);
       border-top-color: var(--accent);
       border-radius: 50%;
-      animation: spin 1s linear infinite;
+      animation: spin 0.8s linear infinite;
     }
 
     @keyframes spin {
@@ -661,13 +815,15 @@
 
     /* Responsive */
     @media (max-width: 768px) {
-      .hero h1 { font-size: 2.5rem; }
+      .hero h1 { font-size: 3rem; }
       .hero p { font-size: 1.1rem; }
-      .search-bar { width: 150px; }
-      .search-bar:focus { width: 200px; }
-      .subjects { grid-template-columns: 1fr; }
-      .stats-bar { display: none; }
-      .navbar-content { gap: 1rem; }
+      .search-input { width: 150px; }
+      .search-input:focus { width: 250px; }
+      .subjects-grid { grid-template-columns: 1fr; }
+      .navbar { padding: 1rem 1.5rem; }
+      .nav-wrapper { gap: 1rem; }
+      .cursor, .cursor-dot { display: none; }
+      body { cursor: auto; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -681,203 +837,198 @@
 </head>
 <body>
 
-  <!-- Loading Screen -->
+  <!-- Loader -->
   <div class="loader">
-    <div class="loader-spinner"></div>
+    <div class="spinner"></div>
   </div>
 
-  <!-- Custom Cursor -->
+  <!-- Cursor -->
   <div class="cursor"></div>
-  <div class="cursor-follower"></div>
+  <div class="cursor-dot"></div>
 
-  <!-- Progress Bar -->
-  <div class="progress-bar"></div>
+  <!-- Progress -->
+  <div class="progress-container">
+    <div class="progress-bar"></div>
+  </div>
 
-  <!-- Toast Notification -->
+  <!-- Toast -->
   <div class="toast" id="toast">
     <i class="fas fa-check-circle"></i>
-    <span>Download started!</span>
+    <span>Download starting...</span>
   </div>
 
   <!-- Navbar -->
   <nav class="navbar">
-    <div class="navbar-content">
+    <div class="nav-wrapper">
       <div class="logo">
         <i class="fas fa-graduation-cap"></i>
-        SVIT Notes
+        <span>SVIT Notes</span>
       </div>
       
-      <div class="stats-bar">
-        <div class="stat-item">
-          <i class="fas fa-book"></i>
-          <span>6 Subjects</span>
-        </div>
-        <div class="stat-item">
-          <i class="fas fa-file-pdf"></i>
-          <span>51 PDFs</span>
-        </div>
-      </div>
-
-      <div class="nav-controls">
-        <div class="search-wrapper">
+      <div class="nav-actions">
+        <div class="search-box">
+          <input type="text" class="search-input" id="searchInput" placeholder="Search notes...">
           <i class="fas fa-search search-icon"></i>
-          <input type="text" id="searchInput" class="search-bar" placeholder="Search notes...">
         </div>
-        <button class="theme-toggle" id="themeToggle">
+        <button class="theme-btn" id="themeBtn">
           <i class="fas fa-sun"></i>
         </button>
       </div>
     </div>
   </nav>
 
-  <!-- Hero Section -->
+  <!-- Hero -->
   <section class="hero">
-    <div class="particles" id="particles"></div>
-    
+    <div class="hero-bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
     <div class="hero-content">
       <h1>4th Semester Notes</h1>
-      <p>Premium study materials for CSE, AI & ML, DS & ISE streams</p>
-      <div class="hero-badges">
-        <span class="badge"><i class="fas fa-university"></i> Sai Vidya Institute</span>
-        <span class="badge"><i class="fas fa-certificate"></i> VTU Syllabus</span>
-        <span class="badge"><i class="fas fa-download"></i> Free Download</span>
+      <p>Complete study materials for CSE, AI & ML, DS & ISE</p>
+      <div class="hero-tags">
+        <span class="tag"><i class="fas fa-university"></i> Sai Vidya Institute</span>
+        <span class="tag"><i class="fas fa-certificate"></i> VTU Syllabus</span>
+        <span class="tag"><i class="fas fa-file-pdf"></i> 51 PDFs</span>
       </div>
     </div>
-    
-    <div class="scroll-indicator">
+
+    <div class="scroll-hint">
       <i class="fas fa-chevron-down"></i>
     </div>
   </section>
 
-  <!-- Main Content -->
+  <!-- Main -->
   <main>
-    <div class="section-header">
+    <div class="section-title">
       <h2>Choose Your Subject</h2>
-      <p>All modules, PYQs, and question papers in one place</p>
+      <p>All modules, PYQs, and question papers</p>
     </div>
 
-    <div class="filter-tabs">
-      <button class="filter-btn active" data-filter="all">All Subjects</button>
-      <button class="filter-btn" data-filter="core">Core</button>
-      <button class="filter-btn" data-filter="elective">Elective</button>
+    <div class="filter-bar">
+      <div class="filter-chip active" data-filter="all"><span>All Subjects</span></div>
+      <div class="filter-chip" data-filter="core"><span>Core</span></div>
+      <div class="filter-chip" data-filter="elective"><span>Elective</span></div>
     </div>
 
-    <section class="subjects">
+    <section class="subjects-grid">
 
       <!-- ADA -->
-      <div class="card" data-category="core">
-        <div class="card-header">
+      <div class="subject-card" data-category="core">
+        <div class="card-top">
           <i class="fas fa-project-diagram card-icon"></i>
-          <h2>Analysis & Design of Algorithms</h2>
-          <span class="card-badge">11 Files</span>
+          <span class="file-count">11 Files</span>
         </div>
+        <h3 class="card-title">Analysis & Design of Algorithms</h3>
         <div class="pdf-grid">
-          <a href="ADA/ADA-M1.pdf" class="pdf-card" download>Module 1</a>
-          <a href="ADA/ADA-M2.pdf" class="pdf-card" download>Module 2</a>
-          <a href="ADA/ADA-M3.pdf" class="pdf-card" download>Module 3</a>
-          <a href="ADA/ADA-M4.pdf" class="pdf-card" download>Module 4</a>
-          <a href="ADA/ADA-M5.pdf" class="pdf-card" download>Module 5</a>
-          <a href="ADA/ADA-M5A.pdf" class="pdf-card" download>Module 5A</a>
-          <a href="ADA/ADA-PYQ1.pdf" class="pdf-card" download>PYQ 1</a>
-          <a href="ADA/ADA-PYQ2.pdf" class="pdf-card" download>PYQ 2</a>
-          <a href="ADA/ADA-PYQ3.pdf" class="pdf-card" download>PYQ 3</a>
-          <a href="ADA/ADA-QP1.pdf" class="pdf-card" download>QP 1</a>
-          <a href="ADA/ADA-MQP.pdf" class="pdf-card" download>MQP</a>
+          <a href="ADA/ADA-M1.pdf" class="pdf-link" download>Module 1</a>
+          <a href="ADA/ADA-M2.pdf" class="pdf-link" download>Module 2</a>
+          <a href="ADA/ADA-M3.pdf" class="pdf-link" download>Module 3</a>
+          <a href="ADA/ADA-M4.pdf" class="pdf-link" download>Module 4</a>
+          <a href="ADA/ADA-M5.pdf" class="pdf-link" download>Module 5</a>
+          <a href="ADA/ADA-M5A.pdf" class="pdf-link" download>Module 5A</a>
+          <a href="ADA/ADA-PYQ1.pdf" class="pdf-link" download>PYQ 1</a>
+          <a href="ADA/ADA-PYQ2.pdf" class="pdf-link" download>PYQ 2</a>
+          <a href="ADA/ADA-PYQ3.pdf" class="pdf-link" download>PYQ 3</a>
+          <a href="ADA/ADA-QP1.pdf" class="pdf-link" download>QP 1</a>
+          <a href="ADA/ADA-MQP.pdf" class="pdf-link" download>MQP</a>
         </div>
       </div>
 
       <!-- AI -->
-      <div class="card" data-category="core">
-        <div class="card-header">
+      <div class="subject-card" data-category="core">
+        <div class="card-top">
           <i class="fas fa-robot card-icon"></i>
-          <h2>Artificial Intelligence</h2>
-          <span class="card-badge">8 Files</span>
+          <span class="file-count">8 Files</span>
         </div>
+        <h3 class="card-title">Artificial Intelligence</h3>
         <div class="pdf-grid">
-          <a href="AI/AI-M1.pdf" class="pdf-card" download>Module 1</a>
-          <a href="AI/AI-M2.pdf" class="pdf-card" download>Module 2</a>
-          <a href="AI/AI-M3.pdf" class="pdf-card" download>Module 3</a>
-          <a href="AI/AI-M4.pdf" class="pdf-card" download>Module 4</a>
-          <a href="AI/AI-M5.pdf" class="pdf-card" download>Module 5</a>
-          <a href="AI/AI-PYQ.pdf" class="pdf-card" download>PYQ</a>
-          <a href="AI/AI-MQP.pdf" class="pdf-card" download>MQP</a>
-          <a href="AI/AI-QPS.pdf" class="pdf-card" download>QPS</a>
+          <a href="AI/AI-M1.pdf" class="pdf-link" download>Module 1</a>
+          <a href="AI/AI-M2.pdf" class="pdf-link" download>Module 2</a>
+          <a href="AI/AI-M3.pdf" class="pdf-link" download>Module 3</a>
+          <a href="AI/AI-M4.pdf" class="pdf-link" download>Module 4</a>
+          <a href="AI/AI-M5.pdf" class="pdf-link" download>Module 5</a>
+          <a href="AI/AI-PYQ.pdf" class="pdf-link" download>PYQ</a>
+          <a href="AI/AI-MQP.pdf" class="pdf-link" download>MQP</a>
+          <a href="AI/AI-QPS.pdf" class="pdf-link" download>QPS</a>
         </div>
       </div>
 
       <!-- Biology -->
-      <div class="card" data-category="elective">
-        <div class="card-header">
+      <div class="subject-card" data-category="elective">
+        <div class="card-top">
           <i class="fas fa-dna card-icon"></i>
-          <h2>Biology for Engineers</h2>
-          <span class="card-badge">7 Files</span>
+          <span class="file-count">7 Files</span>
         </div>
+        <h3 class="card-title">Biology for Engineers</h3>
         <div class="pdf-grid">
-          <a href="BIOLOGY/BIO-IMP-QS.pdf" class="pdf-card" download>Important Q</a>
-          <a href="BIOLOGY/BIO-M1.pdf" class="pdf-card" download>Module 1</a>
-          <a href="BIOLOGY/BIO-M2.pdf" class="pdf-card" download>Module 2</a>
-          <a href="BIOLOGY/BIO-M3.pdf" class="pdf-card" download>Module 3</a>
-          <a href="BIOLOGY/BIO-M4.pdf" class="pdf-card" download>Module 4</a>
-          <a href="BIOLOGY/BIO-M5.pdf" class="pdf-card" download>Module 5</a>
-          <a href="BIOLOGY/BIO-PYQ.pdf" class="pdf-card" download>PYQ</a>
+          <a href="BIOLOGY/BIO-IMP-QS.pdf" class="pdf-link" download>Important Q</a>
+          <a href="BIOLOGY/BIO-M1.pdf" class="pdf-link" download>Module 1</a>
+          <a href="BIOLOGY/BIO-M2.pdf" class="pdf-link" download>Module 2</a>
+          <a href="BIOLOGY/BIO-M3.pdf" class="pdf-link" download>Module 3</a>
+          <a href="BIOLOGY/BIO-M4.pdf" class="pdf-link" download>Module 4</a>
+          <a href="BIOLOGY/BIO-M5.pdf" class="pdf-link" download>Module 5</a>
+          <a href="BIOLOGY/BIO-PYQ.pdf" class="pdf-link" download>PYQ</a>
         </div>
       </div>
 
       <!-- DBMS -->
-      <div class="card" data-category="core">
-        <div class="card-header">
+      <div class="subject-card" data-category="core">
+        <div class="card-top">
           <i class="fas fa-database card-icon"></i>
-          <h2>Database Management Systems</h2>
-          <span class="card-badge">8 Files</span>
+          <span class="file-count">8 Files</span>
         </div>
+        <h3 class="card-title">Database Management Systems</h3>
         <div class="pdf-grid">
-          <a href="DBMS/DBMS-M1.pdf" class="pdf-card" download>Module 1</a>
-          <a href="DBMS/DBMS-M2.pdf" class="pdf-card" download>Module 2</a>
-          <a href="DBMS/DBMS-M3.pdf" class="pdf-card" download>Module 3</a>
-          <a href="DBMS/DBMS-M4.pdf" class="pdf-card" download>Module 4</a>
-          <a href="DBMS/DBMS-M5.pdf" class="pdf-card" download>Module 5</a>
-          <a href="DBMS/DBMS-M5-QB.pdf" class="pdf-card" download>M5 QB</a>
-          <a href="DBMS/DBMS-PYQ.pdf" class="pdf-card" download>PYQ</a>
-          <a href="DBMS/DBMS-MQP.pdf" class="pdf-card" download>MQP</a>
+          <a href="DBMS/DBMS-M1.pdf" class="pdf-link" download>Module 1</a>
+          <a href="DBMS/DBMS-M2.pdf" class="pdf-link" download>Module 2</a>
+          <a href="DBMS/DBMS-M3.pdf" class="pdf-link" download>Module 3</a>
+          <a href="DBMS/DBMS-M4.pdf" class="pdf-link" download>Module 4</a>
+          <a href="DBMS/DBMS-M5.pdf" class="pdf-link" download>Module 5</a>
+          <a href="DBMS/DBMS-M5-QB.pdf" class="pdf-link" download>M5 QB</a>
+          <a href="DBMS/DBMS-PYQ.pdf" class="pdf-link" download>PYQ</a>
+          <a href="DBMS/DBMS-MQP.pdf" class="pdf-link" download>MQP</a>
         </div>
       </div>
 
       <!-- DMS -->
-      <div class="card" data-category="core">
-        <div class="card-header">
+      <div class="subject-card" data-category="core">
+        <div class="card-top">
           <i class="fas fa-calculator card-icon"></i>
-          <h2>Discrete Mathematical Structures</h2>
-          <span class="card-badge">9 Files</span>
+          <span class="file-count">9 Files</span>
         </div>
+        <h3 class="card-title">Discrete Mathematical Structures</h3>
         <div class="pdf-grid">
-          <a href="DMS/DMS-M1.pdf" class="pdf-card" download>Module 1</a>
-          <a href="DMS/DMS-M2.pdf" class="pdf-card" download>Module 2</a>
-          <a href="DMS/DMS-M3.pdf" class="pdf-card" download>Module 3</a>
-          <a href="DMS/DMS-M4.pdf" class="pdf-card" download>Module 4</a>
-          <a href="DMS/DMS-PYQ.pdf" class="pdf-card" download>PYQ 1</a>
-          <a href="DMS/DMS-PYQ2.pdf" class="pdf-card" download>PYQ 2</a>
-          <a href="DMS/DMS-PYQ3.pdf" class="pdf-card" download>PYQ 3</a>
-          <a href="DMS/DMS-MQP.pdf" class="pdf-card" download>MQP</a>
-          <a href="DMS/DMS-MPQ-S.pdf" class="pdf-card" download>MPQ-S</a>
+          <a href="DMS/DMS-M1.pdf" class="pdf-link" download>Module 1</a>
+          <a href="DMS/DMS-M2.pdf" class="pdf-link" download>Module 2</a>
+          <a href="DMS/DMS-M3.pdf" class="pdf-link" download>Module 3</a>
+          <a href="DMS/DMS-M4.pdf" class="pdf-link" download>Module 4</a>
+          <a href="DMS/DMS-PYQ.pdf" class="pdf-link" download>PYQ 1</a>
+          <a href="DMS/DMS-PYQ2.pdf" class="pdf-link" download>PYQ 2</a>
+          <a href="DMS/DMS-PYQ3.pdf" class="pdf-link" download>PYQ 3</a>
+          <a href="DMS/DMS-MQP.pdf" class="pdf-link" download>MQP</a>
+          <a href="DMS/DMS-MPQ-S.pdf" class="pdf-link" download>MPQ-S</a>
         </div>
       </div>
 
       <!-- UHV -->
-      <div class="card" data-category="elective">
-        <div class="card-header">
+      <div class="subject-card" data-category="elective">
+        <div class="card-top">
           <i class="fas fa-heart card-icon"></i>
-          <h2>Universal Human Values</h2>
-          <span class="card-badge">8 Files</span>
+          <span class="file-count">8 Files</span>
         </div>
+        <h3 class="card-title">Universal Human Values</h3>
         <div class="pdf-grid">
-          <a href="UHV/BUHK408.pdf" class="pdf-card" download>Module Notes</a>
-          <a href="UHV/BUHK408-regular-paper.pdf" class="pdf-card" download>Regular Paper</a>
-          <a href="UHV/UHV-IMP.pdf" class="pdf-card" download>Important</a>
-          <a href="UHV/UHV-MOD-1.pdf" class="pdf-card" download>Module 1</a>
-          <a href="UHV/UHV-MOD-2.pdf" class="pdf-card" download>Module 2</a>
-          <a href="UHV/UHV-MOD-3.pdf" class="pdf-card" download>Module 3</a>
-          <a href="UHV/UHV-MOD-4.pdf" class="pdf-card" download>Module 4</a>
-          <a href="UHV/UHV-MOD-5.pdf" class="pdf-card" download>Module 5</a>
+          <a href="UHV/BUHK408.pdf" class="pdf-link" download>Module Notes</a>
+          <a href="UHV/BUHK408-regular-paper.pdf" class="pdf-link" download>Regular Paper</a>
+          <a href="UHV/UHV-IMP.pdf" class="pdf-link" download>Important</a>
+          <a href="UHV/UHV-MOD-1.pdf" class="pdf-link" download>Module 1</a>
+          <a href="UHV/UHV-MOD-2.pdf" class="pdf-link" download>Module 2</a>
+          <a href="UHV/UHV-MOD-3.pdf" class="pdf-link" download>Module 3</a>
+          <a href="UHV/UHV-MOD-4.pdf" class="pdf-link" download>Module 4</a>
+          <a href="UHV/UHV-MOD-5.pdf" class="pdf-link" download>Module 5</a>
         </div>
       </div>
 
@@ -886,141 +1037,174 @@
 
   <!-- Footer -->
   <footer>
-    <p>Crafted With Care ❤️ | ✉️ hamidbinaejaz@gmail.com | © 2025 SVIT</p>
+    <p>Crafted With Care ❤️ | <a href="mailto:hamidbinaejaz@gmail.com">hamidbinaejaz@gmail.com</a> | © 2025 SVIT</p>
   </footer>
 
-  <!-- Back to Top Button -->
-  <button class="back-to-top" id="backToTop">
+  <!-- Back to Top -->
+  <button class="back-top" id="backTop">
     <i class="fas fa-arrow-up"></i>
   </button>
 
   <script>
-    // Performance optimized - Use RAF for smooth animations
+    // Ultra-smooth cursor with RAF
+    let mouseX = 0, mouseY = 0;
     let cursorX = 0, cursorY = 0;
-    let followerX = 0, followerY = 0;
+    let dotX = 0, dotY = 0;
+    
     const cursor = document.querySelector('.cursor');
-    const follower = document.querySelector('.cursor-follower');
+    const cursorDot = document.querySelector('.cursor-dot');
 
     document.addEventListener('mousemove', (e) => {
-      cursorX = e.clientX;
-      cursorY = e.clientY;
+      mouseX = e.clientX;
+      mouseY = e.clientY;
     });
 
     function animateCursor() {
-      cursor.style.transform = `translate(${cursorX}px, ${cursorY}px)`;
-      
-      followerX += (cursorX - followerX) * 0.1;
-      followerY += (cursorY - followerY) * 0.1;
-      follower.style.transform = `translate(${followerX}px, ${followerY}px)`;
-      
+      // Smooth cursor follow
+      cursorX += (mouseX - cursorX) * 0.15;
+      cursorY += (mouseY - cursorY) * 0.15;
+      dotX += (mouseX - dotX) * 0.25;
+      dotY += (mouseY - dotY) * 0.25;
+
+      cursor.style.transform = `translate(${cursorX - 20}px, ${cursorY - 20}px)`;
+      cursorDot.style.transform = `translate(${dotX - 4}px, ${dotY - 4}px)`;
+
       requestAnimationFrame(animateCursor);
     }
     animateCursor();
 
-    // Progress Bar - Optimized
-    let ticking = false;
+    // Cursor expand on hover
+    const interactives = document.querySelectorAll('a, button, .pdf-link, .filter-chip');
+    interactives.forEach(el => {
+      el.addEventListener('mouseenter', () => cursor.classList.add('expand'));
+      el.addEventListener('mouseleave', () => cursor.classList.remove('expand'));
+    });
+
+    // Progress bar - ultra smooth
+    let progressTicking = false;
     function updateProgress() {
-      const scrollPercentage = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
-      document.querySelector('.progress-bar').style.width = scrollPercentage + '%';
-      ticking = false;
+      const winScroll = document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.querySelector('.progress-bar').style.width = scrolled + '%';
+      progressTicking = false;
     }
 
     window.addEventListener('scroll', () => {
-      if (!ticking) {
+      if (!progressTicking) {
         requestAnimationFrame(updateProgress);
-        ticking = true;
+        progressTicking = true;
       }
-    });
+    }, { passive: true });
 
-    // Auto-hide Navbar - Optimized
+    // Navbar auto-hide
     let lastScroll = 0;
     const navbar = document.querySelector('.navbar');
 
     window.addEventListener('scroll', () => {
-      const currentScroll = window.scrollY;
-      if (currentScroll > lastScroll && currentScroll > 100) {
+      const currentScroll = window.pageYOffset;
+      
+      if (currentScroll > 80) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+
+      if (currentScroll > lastScroll && currentScroll > 200) {
         navbar.classList.add('hidden');
       } else {
         navbar.classList.remove('hidden');
       }
+      
       lastScroll = currentScroll;
     }, { passive: true });
 
-    // Theme Toggle
-    const themeToggle = document.getElementById('themeToggle');
-    const themeIcon = themeToggle.querySelector('i');
-    
-    themeToggle.addEventListener('click', () => {
+    // Theme toggle
+    const themeBtn = document.getElementById('themeBtn');
+    const themeIcon = themeBtn.querySelector('i');
+
+    themeBtn.addEventListener('click', () => {
       document.body.classList.toggle('light-mode');
       const isLight = document.body.classList.contains('light-mode');
       themeIcon.className = isLight ? 'fas fa-moon' : 'fas fa-sun';
     });
 
-    // Scroll Reveal - Intersection Observer
-    const observerOptions = {
-      threshold: 0.1,
-      rootMargin: '0px 0px -50px 0px'
+    // Scroll reveal with Intersection Observer
+    const revealOptions = {
+      threshold: 0.15,
+      rootMargin: '0px 0px -100px 0px'
     };
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry, index) => {
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, idx) => {
         if (entry.isIntersecting) {
           setTimeout(() => {
             entry.target.classList.add('reveal');
-          }, index * 100);
+          }, idx * 150);
+          revealObserver.unobserve(entry.target);
         }
       });
-    }, observerOptions);
+    }, revealOptions);
 
-    document.querySelectorAll('.card').forEach(card => observer.observe(card));
+    document.querySelectorAll('.subject-card').forEach(card => {
+      revealObserver.observe(card);
+    });
 
-    // Back to Top
-    const backToTop = document.getElementById('backToTop');
+    // Back to top
+    const backTop = document.getElementById('backTop');
+
     window.addEventListener('scroll', () => {
-      backToTop.classList.toggle('visible', window.scrollY > 300);
+      if (window.pageYOffset > 500) {
+        backTop.classList.add('visible');
+      } else {
+        backTop.classList.remove('visible');
+      }
     }, { passive: true });
 
-    backToTop.addEventListener('click', () => {
+    backTop.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    // Search Functionality - Optimized
+    // Search - debounced
     const searchInput = document.getElementById('searchInput');
-    const cards = document.querySelectorAll('.card');
-    const pdfCards = document.querySelectorAll('.pdf-card');
+    const cards = document.querySelectorAll('.subject-card');
+    const pdfLinks = document.querySelectorAll('.pdf-link');
 
-    let searchTimeout;
+    let searchTimer;
     searchInput.addEventListener('input', (e) => {
-      clearTimeout(searchTimeout);
-      searchTimeout = setTimeout(() => {
-        const searchTerm = e.target.value.toLowerCase().trim();
-        
-        if (searchTerm === '') {
-          pdfCards.forEach(card => card.style.display = '');
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        const query = e.target.value.toLowerCase().trim();
+
+        if (query === '') {
+          pdfLinks.forEach(link => link.style.display = '');
           cards.forEach(card => card.style.display = '');
           return;
         }
 
-        pdfCards.forEach(card => {
-          const text = card.textContent.toLowerCase();
-          card.style.display = text.includes(searchTerm) ? '' : 'none';
+        pdfLinks.forEach(link => {
+          const text = link.textContent.toLowerCase();
+          link.style.display = text.includes(query) ? '' : 'none';
         });
 
         cards.forEach(card => {
-          const visiblePdfs = Array.from(card.querySelectorAll('.pdf-card')).filter(p => p.style.display !== 'none');
-          card.style.display = visiblePdfs.length > 0 ? '' : 'none';
+          const visibleLinks = Array.from(card.querySelectorAll('.pdf-link'))
+            .filter(link => link.style.display !== 'none');
+          card.style.display = visibleLinks.length > 0 ? '' : 'none';
         });
-      }, 200);
+      }, 250);
     });
 
-    // Filter Tabs
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        
-        const filter = btn.dataset.filter;
+    // Filter chips
+    const filterChips = document.querySelectorAll('.filter-chip');
+
+    filterChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        filterChips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+
+        const filter = chip.dataset.filter;
+
         cards.forEach(card => {
           if (filter === 'all') {
             card.style.display = '';
@@ -1031,55 +1215,32 @@
       });
     });
 
-    // Toast Notification on Download
+    // Toast notification
     const toast = document.getElementById('toast');
-    pdfCards.forEach(card => {
-      card.addEventListener('click', () => {
+
+    pdfLinks.forEach(link => {
+      link.addEventListener('click', () => {
         toast.classList.add('show');
-        setTimeout(() => toast.classList.remove('show'), 2000);
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 2500);
       });
     });
 
-    // Cursor effects on hover
-    const interactiveElements = document.querySelectorAll('a, button, .pdf-card');
-    interactiveElements.forEach(el => {
-      el.addEventListener('mouseenter', () => {
-        cursor.style.transform = `translate(${cursorX}px, ${cursorY}px) scale(1.5)`;
-        follower.style.transform = `translate(${followerX}px, ${followerY}px) scale(1.5)`;
-      });
-      el.addEventListener('mouseleave', () => {
-        cursor.style.transform = `translate(${cursorX}px, ${cursorY}px) scale(1)`;
-        follower.style.transform = `translate(${followerX}px, ${followerY}px) scale(1)`;
-      });
-    });
-
-    // Particles Generation
-    const particlesContainer = document.getElementById('particles');
-    for (let i = 0; i < 30; i++) {
-      const particle = document.createElement('div');
-      particle.className = 'particle';
-      particle.style.left = Math.random() * 100 + '%';
-      particle.style.animationDelay = Math.random() * 20 + 's';
-      particle.style.animationDuration = (15 + Math.random() * 10) + 's';
-      particlesContainer.appendChild(particle);
-    }
-
-    // Loading Screen
+    // Loading screen
     window.addEventListener('load', () => {
       setTimeout(() => {
-        document.querySelector('.loader').classList.add('hidden');
-      }, 500);
+        document.querySelector('.loader').classList.add('hide');
+      }, 800);
     });
 
-    // Disable cursor on mobile
-    if ('ontouchstart' in window) {
+    // Mobile cursor disable
+    if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
       cursor.style.display = 'none';
-      follower.style.display = 'none';
+      cursorDot.style.display = 'none';
       document.body.style.cursor = 'auto';
     }
   </script>
 
 </body>
 </html>
-
-
