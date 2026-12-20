@@ -1,1246 +1,167 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3EXV7TVH2K"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-3EXV7TVH2K');
-  </script>
-
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>4th Semester Notes – SVIT / VTU</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
-  
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    :root {
-      --primary: #667eea;
-      --secondary: #764ba2;
-      --accent: #f093fb;
-      --success: #10b981;
-      --warning: #f59e0b;
-      --dark: #0f0c29;
-      --light: #ffffff;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-      background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
-      color: var(--light);
-      overflow-x: hidden;
-      cursor: none;
-      min-height: 100vh;
-    }
-
-    body.light-mode {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    }
-
-    /* Ultra-smooth Custom Cursor */
-    .cursor, .cursor-dot {
-      position: fixed;
-      pointer-events: none;
-      z-index: 99999;
-      mix-blend-mode: difference;
-    }
-
-    .cursor {
-      width: 40px;
-      height: 40px;
-      border: 2px solid #fff;
-      border-radius: 50%;
-      transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    }
-
-    .cursor-dot {
-      width: 8px;
-      height: 8px;
-      background: #fff;
-      border-radius: 50%;
-      transition: transform 0.1s ease;
-    }
-
-    .cursor.expand {
-      transform: scale(2);
-      background: rgba(255, 255, 255, 0.1);
-      border-color: var(--accent);
-    }
-
-    /* Progress Bar */
-    .progress-container {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 4px;
-      background: rgba(255, 255, 255, 0.1);
-      z-index: 99998;
-    }
-
-    .progress-bar {
-      height: 100%;
-      background: linear-gradient(90deg, var(--primary), var(--accent), var(--success));
-      background-size: 200% 100%;
-      width: 0%;
-      transition: width 0.1s ease-out;
-      animation: shimmer 2s linear infinite;
-      box-shadow: 0 0 20px rgba(102, 126, 234, 0.8);
-    }
-
-    @keyframes shimmer {
-      0% { background-position: -200% 0; }
-      100% { background-position: 200% 0; }
-    }
-
-    /* Navbar */
-    .navbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      background: rgba(15, 12, 41, 0.7);
-      backdrop-filter: blur(30px) saturate(180%);
-      -webkit-backdrop-filter: blur(30px) saturate(180%);
-      padding: 1.2rem 2rem;
-      z-index: 9999;
-      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), background 0.3s ease;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    body.light-mode .navbar {
-      background: rgba(255, 255, 255, 0.8);
-      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-    }
-
-    .navbar.scrolled {
-      background: rgba(15, 12, 41, 0.95);
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-    }
-
-    .navbar.hidden {
-      transform: translateY(-120%);
-    }
-
-    .nav-wrapper {
-      max-width: 1400px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 2rem;
-    }
-
-    .logo {
-      font-size: 1.6rem;
-      font-weight: 900;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      letter-spacing: -0.5px;
-    }
-
-    .logo i {
-      font-size: 2rem;
-      filter: drop-shadow(0 0 10px rgba(102, 126, 234, 0.6));
-    }
-
-    .nav-actions {
-      display: flex;
-      gap: 1rem;
-      align-items: center;
-    }
-
-    .search-box {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 1.2rem;
-      color: rgba(255, 255, 255, 0.6);
-      pointer-events: none;
-      transition: color 0.3s ease;
-    }
-
-    .search-input {
-      padding: 0.8rem 1.2rem 0.8rem 3rem;
-      border: 2px solid transparent;
-      border-radius: 50px;
-      background: rgba(255, 255, 255, 0.05);
-      color: white;
-      outline: none;
-      font-size: 0.95rem;
-      width: 200px;
-      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    body.light-mode .search-input {
-      background: rgba(255, 255, 255, 0.9);
-      color: var(--dark);
-    }
-
-    .search-input:focus {
-      width: 320px;
-      background: rgba(255, 255, 255, 0.1);
-      border-color: var(--primary);
-      box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1), 0 10px 30px rgba(102, 126, 234, 0.2);
-    }
-
-    .search-input:focus + .search-icon {
-      color: var(--accent);
-    }
-
-    .theme-btn {
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      border: none;
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      color: white;
-      font-size: 1.3rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-      box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .theme-btn::before {
-      content: '';
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
-      transform: scale(0);
-      transition: transform 0.5s ease;
-    }
-
-    .theme-btn:hover::before {
-      transform: scale(1);
-    }
-
-    .theme-btn:hover {
-      transform: rotate(180deg) scale(1.15);
-      box-shadow: 0 8px 35px rgba(102, 126, 234, 0.6);
-    }
-
-    /* Hero */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 140px 2rem 3rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-bg {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      pointer-events: none;
-    }
-
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(80px);
-      opacity: 0.5;
-      animation: float 20s ease-in-out infinite;
-    }
-
-    .orb-1 {
-      width: 500px;
-      height: 500px;
-      background: radial-gradient(circle, rgba(102, 126, 234, 0.6) 0%, transparent 70%);
-      top: -200px;
-      right: -200px;
-      animation-delay: 0s;
-    }
-
-    .orb-2 {
-      width: 400px;
-      height: 400px;
-      background: radial-gradient(circle, rgba(240, 147, 251, 0.5) 0%, transparent 70%);
-      bottom: -150px;
-      left: -150px;
-      animation-delay: 3s;
-    }
-
-    .orb-3 {
-      width: 300px;
-      height: 300px;
-      background: radial-gradient(circle, rgba(118, 75, 162, 0.4) 0%, transparent 70%);
-      top: 40%;
-      left: 50%;
-      animation-delay: 6s;
-    }
-
-    @keyframes float {
-      0%, 100% {
-        transform: translate(0, 0) scale(1);
-      }
-      33% {
-        transform: translate(30px, -40px) scale(1.1);
-      }
-      66% {
-        transform: translate(-30px, 30px) scale(0.9);
-      }
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      max-width: 900px;
-    }
-
-    .hero h1 {
-      font-size: 5rem;
-      font-weight: 900;
-      margin-bottom: 1.5rem;
-      background: linear-gradient(135deg, #fff 0%, var(--accent) 50%, #fff 100%);
-      background-size: 200% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: textShine 3s linear infinite, fadeUp 1s ease;
-      letter-spacing: -2px;
-      line-height: 1.1;
-    }
-
-    @keyframes textShine {
-      to { background-position: 200% center; }
-    }
-
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(40px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .hero p {
-      font-size: 1.4rem;
-      opacity: 0.9;
-      margin-bottom: 2.5rem;
-      animation: fadeUp 1s ease 0.2s backwards;
-      font-weight: 300;
-    }
-
-    .hero-tags {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      flex-wrap: wrap;
-      animation: fadeUp 1s ease 0.4s backwards;
-    }
-
-    .tag {
-      padding: 0.8rem 1.8rem;
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 50px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .tag::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-      transition: left 0.5s ease;
-    }
-
-    .tag:hover::before {
-      left: 100%;
-    }
-
-    .tag:hover {
-      background: rgba(102, 126, 234, 0.3);
-      border-color: var(--primary);
-      transform: translateY(-5px) scale(1.05);
-      box-shadow: 0 10px 40px rgba(102, 126, 234, 0.4);
-    }
-
-    .scroll-hint {
-      position: absolute;
-      bottom: 3rem;
-      animation: bounce 2s infinite;
-    }
-
-    @keyframes bounce {
-      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-      40% { transform: translateY(-20px); }
-      60% { transform: translateY(-10px); }
-    }
-
-    .scroll-hint i {
-      font-size: 2rem;
-      color: var(--accent);
-      filter: drop-shadow(0 0 15px rgba(240, 147, 251, 0.8));
-    }
-
-    /* Main */
-    main {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 5rem 2rem;
-      position: relative;
-    }
-
-    .section-title {
-      text-align: center;
-      margin-bottom: 4rem;
-    }
-
-    .section-title h2 {
-      font-size: 3rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 0.8rem;
-    }
-
-    .section-title p {
-      font-size: 1.2rem;
-      opacity: 0.8;
-    }
-
-    .filter-bar {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      margin-bottom: 3rem;
-      flex-wrap: wrap;
-    }
-
-    .filter-chip {
-      padding: 0.7rem 1.8rem;
-      background: rgba(255, 255, 255, 0.05);
-      border: 2px solid rgba(102, 126, 234, 0.3);
-      border-radius: 50px;
-      cursor: pointer;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      font-weight: 600;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .filter-chip::before {
-      content: '';
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 0;
-      height: 0;
-      border-radius: 50%;
-      background: rgba(102, 126, 234, 0.3);
-      transform: translate(-50%, -50%);
-      transition: width 0.5s ease, height 0.5s ease;
-    }
-
-    .filter-chip:hover::before, .filter-chip.active::before {
-      width: 300px;
-      height: 300px;
-    }
-
-    .filter-chip span {
-      position: relative;
-      z-index: 1;
-    }
-
-    .filter-chip:hover, .filter-chip.active {
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      border-color: transparent;
-      transform: translateY(-3px);
-      box-shadow: 0 8px 30px rgba(102, 126, 234, 0.5);
-    }
-
-    .subjects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
-      gap: 2.5rem;
-    }
-
-    /* Card - Ultra Premium */
-    .subject-card {
-      background: rgba(255, 255, 255, 0.03);
-      backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 24px;
-      padding: 2.5rem;
-      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-      position: relative;
-      overflow: hidden;
-      opacity: 0;
-      transform: translateY(60px) scale(0.9);
-    }
-
-    body.light-mode .subject-card {
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid rgba(0, 0, 0, 0.05);
-    }
-
-    .subject-card.reveal {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    .subject-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--primary), var(--accent));
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .subject-card:hover::before {
-      transform: scaleX(1);
-    }
-
-    .subject-card::after {
-      content: '';
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 0;
-      height: 0;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(102, 126, 234, 0.1) 0%, transparent 70%);
-      transform: translate(-50%, -50%);
-      transition: width 0.6s ease, height 0.6s ease;
-    }
-
-    .subject-card:hover::after {
-      width: 600px;
-      height: 600px;
-    }
-
-    .subject-card:hover {
-      transform: translateY(-12px) scale(1.02);
-      box-shadow: 0 25px 70px rgba(102, 126, 234, 0.4);
-      border-color: rgba(102, 126, 234, 0.5);
-    }
-
-    .card-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      margin-bottom: 2rem;
-      position: relative;
-      z-index: 1;
-    }
-
-    .card-icon {
-      font-size: 3.5rem;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-      filter: drop-shadow(0 4px 10px rgba(102, 126, 234, 0.3));
-    }
-
-    .subject-card:hover .card-icon {
-      transform: scale(1.2) rotate(-10deg);
-      filter: drop-shadow(0 8px 20px rgba(102, 126, 234, 0.6));
-    }
-
-    .file-count {
-      padding: 0.5rem 1rem;
-      background: linear-gradient(135deg, var(--success), var(--primary));
-      border-radius: 20px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: white;
-      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
-      animation: pulse 2s ease-in-out infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.05); }
-    }
-
-    .card-title {
-      font-size: 1.6rem;
-      font-weight: 700;
-      margin-bottom: 2rem;
-      color: white;
-      position: relative;
-      z-index: 1;
-    }
-
-    body.light-mode .card-title {
-      color: var(--dark);
-    }
-
-    .pdf-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-      gap: 0.9rem;
-      position: relative;
-      z-index: 1;
-    }
-
-    .pdf-link {
-      padding: 1rem 0.7rem;
-      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-      color: white;
-      border-radius: 14px;
-      text-align: center;
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 600;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 50px;
-    }
-
-    .pdf-link::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
-      transition: left 0.6s ease;
-    }
-
-    .pdf-link:hover::before {
-      left: 100%;
-    }
-
-    .pdf-link::after {
-      content: '\f019';
-      font-family: 'Font Awesome 6 Free';
-      font-weight: 900;
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%) scale(0);
-      font-size: 1.5rem;
-      opacity: 0;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .pdf-link:hover::after {
-      transform: translate(-50%, -50%) scale(1);
-      opacity: 0.3;
-    }
-
-    .pdf-link:hover {
-      transform: translateY(-6px) scale(1.08);
-      box-shadow: 0 12px 35px rgba(102, 126, 234, 0.6);
-      background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
-    }
-
-    .pdf-link:active {
-      transform: translateY(-3px) scale(1.03);
-    }
-
-    /* Back to Top */
-    .back-top {
-      position: fixed;
-      bottom: 2.5rem;
-      right: 2.5rem;
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      color: white;
-      border: none;
-      font-size: 1.5rem;
-      cursor: pointer;
-      opacity: 0;
-      visibility: hidden;
-      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
-      z-index: 9998;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .back-top.visible {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    .back-top:hover {
-      transform: translateY(-8px) scale(1.15) rotate(360deg);
-      box-shadow: 0 15px 45px rgba(102, 126, 234, 0.7);
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 2.5rem;
-      left: 50%;
-      transform: translateX(-50%) translateY(150px);
-      background: linear-gradient(135deg, var(--success), var(--primary));
-      color: white;
-      padding: 1.2rem 2.5rem;
-      border-radius: 50px;
-      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
-      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-      z-index: 99999;
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      font-weight: 600;
-      font-size: 1rem;
-      backdrop-filter: blur(10px);
-    }
-
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .toast i {
-      font-size: 1.3rem;
-    }
-
-    /* Footer */
-    footer {
-      background: rgba(15, 12, 41, 0.8);
-      backdrop-filter: blur(30px);
-      padding: 3rem 2rem;
-      text-align: center;
-      margin-top: 6rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    body.light-mode footer {
-      background: rgba(255, 255, 255, 0.9);
-      border-top: 1px solid rgba(0, 0, 0, 0.1);
-    }
-
-    footer p {
-      font-size: 1.1rem;
-      opacity: 0.8;
-    }
-
-    footer a {
-      color: var(--accent);
-      text-decoration: none;
-      transition: color 0.3s ease;
-    }
-
-    footer a:hover {
-      color: var(--primary);
-    }
-
-    /* Loading */
-    .loader {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 999999;
-      transition: opacity 0.5s ease, visibility 0.5s ease;
-    }
-
-    .loader.hide {
-      opacity: 0;
-      visibility: hidden;
-    }
-
-    .spinner {
-      width: 70px;
-      height: 70px;
-      border: 5px solid rgba(255, 255, 255, 0.1);
-      border-top-color: var(--accent);
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    /* Responsive */
-    @media (max-width: 768px) {
-      .hero h1 { font-size: 3rem; }
-      .hero p { font-size: 1.1rem; }
-      .search-input { width: 150px; }
-      .search-input:focus { width: 250px; }
-      .subjects-grid { grid-template-columns: 1fr; }
-      .navbar { padding: 1rem 1.5rem; }
-      .nav-wrapper { gap: 1rem; }
-      .cursor, .cursor-dot { display: none; }
-      body { cursor: auto; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, ::before, ::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-  </style>
+  <title>4th Sem Notes ✎ SVIT · VTU — Answers, Notes, PYQs</title>
+  <meta name="description" content="4th semester SVIT / VTU study material — Analysis & Design of Algorithms · Database Management Systems · Discrete Mathematical Structures · Artificial Intelligence · Biology for Engineers · Universal Human Values. Exam answers, module notes, PYQs and question banks. Preview & download free." />
+  <meta name="theme-color" content="#fbfaf5" />
+  <meta name="color-scheme" content="light" />
+  <meta property="og:title" content="4th Sem SVIT Notes ✎" />
+  <meta property="og:description" content="Analysis & Design of Algorithms · Database Management Systems · Discrete Mathematical Structures · Artificial Intelligence · Biology for Engineers · Universal Human Values — answers, notes, PYQs & question banks in one sketchbook." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Patrick+Hand&family=Permanent+Marker&family=Rubik+Doodle+Shadow&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3EXV7TVH2K"></script>
+  <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-3EXV7TVH2K');</script>
 </head>
 <body>
+  <!-- line-boil filter: re-seeded by JS so sketch lines wobble like hand-drawn animation -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="boil"><feTurbulence id="boilTurb" type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="1" result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" /></filter>
+  </svg>
+  <div class="scroll-ink" id="scrollInk"></div>
+  <canvas id="ink" aria-hidden="true"></canvas>
 
-  <!-- Loader -->
-  <div class="loader">
-    <div class="spinner"></div>
-  </div>
-
-  <!-- Cursor -->
-  <div class="cursor"></div>
-  <div class="cursor-dot"></div>
-
-  <!-- Progress -->
-  <div class="progress-container">
-    <div class="progress-bar"></div>
-  </div>
-
-  <!-- Toast -->
-  <div class="toast" id="toast">
-    <i class="fas fa-check-circle"></i>
-    <span>Download starting...</span>
-  </div>
-
-  <!-- Navbar -->
-  <nav class="navbar">
-    <div class="nav-wrapper">
-      <div class="logo">
-        <i class="fas fa-graduation-cap"></i>
-        <span>SVIT Notes</span>
-      </div>
-      
+  <nav class="nav">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="Home"><span class="brand-logo">4</span><span class="brand-txt">SVIT NOTES<small>sketchbook · 4th sem</small></span></a>
+      <div class="semtabs" id="semtabs" aria-label="Semesters"></div>
       <div class="nav-actions">
-        <div class="search-box">
-          <input type="text" class="search-input" id="searchInput" placeholder="Search notes...">
-          <i class="fas fa-search search-icon"></i>
-        </div>
-        <button class="theme-btn" id="themeBtn">
-          <i class="fas fa-sun"></i>
-        </button>
+        <button class="search-pill" data-search aria-label="Search all files"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10.5 3.6c4-.2 6.9 2.9 6.7 6.8-.2 3.7-3.2 6.4-6.9 6.3-3.8-.2-6.6-3.2-6.4-7 .2-3.4 3-6 6.6-6.1z"/><path d="M15.6 15.8l5 4.9"/></svg><span>search anything…</span><kbd>/</kbd></button>
+        <button class="icon-btn hide-sm" id="inkBtn" aria-label="Toggle pencil trail"></button>
+        <a class="icon-btn hide-sm" id="ghLink" target="_blank" rel="noopener" aria-label="GitHub repository"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
       </div>
     </div>
   </nav>
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="hero-bg">
-      <div class="orb orb-1"></div>
-      <div class="orb orb-2"></div>
-      <div class="orb orb-3"></div>
-    </div>
-
-    <div class="hero-content">
-      <h1>4th Semester Notes</h1>
-      <p>Complete study materials for CSE, AI & ML, DS & ISE</p>
-      <div class="hero-tags">
-        <span class="tag"><i class="fas fa-university"></i> Sai Vidya Institute</span>
-        <span class="tag"><i class="fas fa-certificate"></i> VTU Syllabus</span>
-        <span class="tag"><i class="fas fa-file-pdf"></i> 51 PDFs</span>
+  <main id="top">
+    <header class="hero">
+      <div class="wrap">
+        <div class="doodle d-star" style="filter:url(#boil)"><svg viewBox="0 0 60 60"><path d="M30 4l6.5 17.5L55 23 40.5 35l5 19L30 43.5 14.5 54l5-19L5 23l18.5-1.5z"/></svg></div>
+        <div class="doodle d-plane" style="filter:url(#boil)"><svg viewBox="0 0 110 70"><path d="M4 40 L70 10 L56 60 L40 44 Z"/><path d="M40 44 L70 10"/><path d="M40 44 L38 58 L48 50"/><path d="M2 62 C 14 50, 22 66, 34 56" stroke-dasharray="4 6"/></svg></div>
+        <div class="hero-grid">
+          <div>
+            <div class="kicker"><span class="tag solid">SVIT · VTU</span><span class="tag">2022 scheme</span><span class="tag" id="sizeNote">…</span></div>
+            <h1 aria-label="4th semester">4<span class="sup">th</span><span class="sem">the <span class="boxed">SEM</span> sketchbook</span></h1>
+            <svg class="underline-draw" viewBox="0 0 520 26" style="filter:url(#boil)" aria-hidden="true"><path d="M4 16 C 90 4, 170 22, 260 12 S 420 4, 516 14 M 30 22 C 140 14, 300 24, 470 18" /></svg>
+            <p class="tagline">no more digging through <span class="strike">whatsapp groups<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M2 12 C 20 6, 40 16, 60 8 S 90 12, 98 6"/></svg></span>. it's all here &mdash; <span class="swap" id="swap"></span><span class="caret"></span></p>
+            <div class="cta">
+              <a class="btn solid" href="#answers" data-needs-ans>★ Exam Answers</a>
+              <a class="btn" href="#explore">✎ Explore Subjects</a>
+              <a class="btn" href="#pyqs">⧗ PYQ Vault</a>
+              <button class="btn ghost" data-search>⌕ Search <kbd>/</kbd></button>
+            </div>
+          </div>
+          <div class="stats" id="stats">
+          </div>
+        </div>
+        <div class="doodle d-bulb" style="filter:url(#boil)"><svg viewBox="0 0 50 72"><path d="M25 4C12 4 5 14 6 25c1 9 9 13 10 22h18c1-9 9-13 10-22 1-11-6-21-19-21z"/><path d="M17 54h16M18 61h14M21 68h8M19 30c3 4 9 4 12 0"/></svg></div>
+        <div class="recent" id="recent" aria-live="polite"></div>
       </div>
-    </div>
+      <div class="tape" aria-hidden="true"><div class="track" id="tape"></div></div>
+    </header>
 
-    <div class="scroll-hint">
-      <i class="fas fa-chevron-down"></i>
-    </div>
-  </section>
-
-  <!-- Main -->
-  <main>
-    <div class="section-title">
-      <h2>Choose Your Subject</h2>
-      <p>All modules, PYQs, and question papers</p>
-    </div>
-
-    <div class="filter-bar">
-      <div class="filter-chip active" data-filter="all"><span>All Subjects</span></div>
-      <div class="filter-chip" data-filter="core"><span>Core</span></div>
-      <div class="filter-chip" data-filter="elective"><span>Elective</span></div>
-    </div>
-
-    <section class="subjects-grid">
-
-      <!-- ADA -->
-      <div class="subject-card" data-category="core">
-        <div class="card-top">
-          <i class="fas fa-project-diagram card-icon"></i>
-          <span class="file-count">11 Files</span>
+    <section id="answers" data-needs-ans>
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div class="sec-num solid">1</div>
+          <div><h2>Exam Answers <span class="u-scribble">first</span>.</h2><p>Module-wise answers ranked by PYQ + question-bank repetition. Tick them off as you finish — progress saves on this device.</p></div>
+          <div class="note"><svg viewBox="0 0 54 34"><path d="M50 4 C 34 2, 14 10, 8 28 M8 28 l-2 -10 M8 28 l9 -5"/></svg>start here</div>
         </div>
-        <h3 class="card-title">Analysis & Design of Algorithms</h3>
-        <div class="pdf-grid">
-          <a href="ADA/ADA-M1.pdf" class="pdf-link" download>Module 1</a>
-          <a href="ADA/ADA-M2.pdf" class="pdf-link" download>Module 2</a>
-          <a href="ADA/ADA-M3.pdf" class="pdf-link" download>Module 3</a>
-          <a href="ADA/ADA-M4.pdf" class="pdf-link" download>Module 4</a>
-          <a href="ADA/ADA-M5.pdf" class="pdf-link" download>Module 5</a>
-          <a href="ADA/ADA-M5A.pdf" class="pdf-link" download>Module 5A</a>
-          <a href="ADA/ADA-PYQ1.pdf" class="pdf-link" download>PYQ 1</a>
-          <a href="ADA/ADA-PYQ2.pdf" class="pdf-link" download>PYQ 2</a>
-          <a href="ADA/ADA-PYQ3.pdf" class="pdf-link" download>PYQ 3</a>
-          <a href="ADA/ADA-QP1.pdf" class="pdf-link" download>QP 1</a>
-          <a href="ADA/ADA-MQP.pdf" class="pdf-link" download>MQP</a>
-        </div>
+        <div class="packs" id="packs"></div>
       </div>
+    </section>
 
-      <!-- AI -->
-      <div class="subject-card" data-category="core">
-        <div class="card-top">
-          <i class="fas fa-robot card-icon"></i>
-          <span class="file-count">8 Files</span>
+    <section id="explore">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div class="sec-num">2</div>
+          <div><h2>Subject Explorer</h2><p>Every notes set, slide deck, handwritten scan and paper — filter by type & module, preview in-page, grab single PDFs or zip a whole filter.</p></div>
         </div>
-        <h3 class="card-title">Artificial Intelligence</h3>
-        <div class="pdf-grid">
-          <a href="AI/AI-M1.pdf" class="pdf-link" download>Module 1</a>
-          <a href="AI/AI-M2.pdf" class="pdf-link" download>Module 2</a>
-          <a href="AI/AI-M3.pdf" class="pdf-link" download>Module 3</a>
-          <a href="AI/AI-M4.pdf" class="pdf-link" download>Module 4</a>
-          <a href="AI/AI-M5.pdf" class="pdf-link" download>Module 5</a>
-          <a href="AI/AI-PYQ.pdf" class="pdf-link" download>PYQ</a>
-          <a href="AI/AI-MQP.pdf" class="pdf-link" download>MQP</a>
-          <a href="AI/AI-QPS.pdf" class="pdf-link" download>QPS</a>
-        </div>
+        <div class="subj-tabs" id="subjTabs" role="tablist"></div>
+        <div class="subj-banner sk" id="subjBanner"></div>
+        <div class="filters" id="catChips"></div>
+        <div class="filters" id="modChips"></div>
+        <div class="grid" id="grid"></div>
       </div>
+    </section>
 
-      <!-- Biology -->
-      <div class="subject-card" data-category="elective">
-        <div class="card-top">
-          <i class="fas fa-dna card-icon"></i>
-          <span class="file-count">7 Files</span>
+    <section id="pyqs">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div class="sec-num solid">3</div>
+          <div><h2>PYQ Vault</h2><p><b id="pyqCount">0</b> VTU papers, schemes &amp; internals — every subject × every exam session on one sheet. Dashed stamps = solutions.</p></div>
+          <div class="note"><svg viewBox="0 0 54 34"><path d="M4 6 C 20 4, 40 10, 46 28 M46 28 l-9 -4 M46 28 l2 -10"/></svg>solve, don't just read</div>
         </div>
-        <h3 class="card-title">Biology for Engineers</h3>
-        <div class="pdf-grid">
-          <a href="BIOLOGY/BIO-IMP-QS.pdf" class="pdf-link" download>Important Q</a>
-          <a href="BIOLOGY/BIO-M1.pdf" class="pdf-link" download>Module 1</a>
-          <a href="BIOLOGY/BIO-M2.pdf" class="pdf-link" download>Module 2</a>
-          <a href="BIOLOGY/BIO-M3.pdf" class="pdf-link" download>Module 3</a>
-          <a href="BIOLOGY/BIO-M4.pdf" class="pdf-link" download>Module 4</a>
-          <a href="BIOLOGY/BIO-M5.pdf" class="pdf-link" download>Module 5</a>
-          <a href="BIOLOGY/BIO-PYQ.pdf" class="pdf-link" download>PYQ</a>
-        </div>
+        <div class="vault reveal" id="vault"></div>
       </div>
+    </section>
 
-      <!-- DBMS -->
-      <div class="subject-card" data-category="core">
-        <div class="card-top">
-          <i class="fas fa-database card-icon"></i>
-          <span class="file-count">8 Files</span>
+    <section id="qbank">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div class="sec-num">4</div>
+          <div><h2>Question Banks</h2><p>Important-question sets kept separate from the PYQs, so you know exactly what you're practising.</p></div>
         </div>
-        <h3 class="card-title">Database Management Systems</h3>
-        <div class="pdf-grid">
-          <a href="DBMS/DBMS-M1.pdf" class="pdf-link" download>Module 1</a>
-          <a href="DBMS/DBMS-M2.pdf" class="pdf-link" download>Module 2</a>
-          <a href="DBMS/DBMS-M3.pdf" class="pdf-link" download>Module 3</a>
-          <a href="DBMS/DBMS-M4.pdf" class="pdf-link" download>Module 4</a>
-          <a href="DBMS/DBMS-M5.pdf" class="pdf-link" download>Module 5</a>
-          <a href="DBMS/DBMS-M5-QB.pdf" class="pdf-link" download>M5 QB</a>
-          <a href="DBMS/DBMS-PYQ.pdf" class="pdf-link" download>PYQ</a>
-          <a href="DBMS/DBMS-MQP.pdf" class="pdf-link" download>MQP</a>
-        </div>
+        <div class="qgrid" id="qgrid"></div>
       </div>
+    </section>
 
-      <!-- DMS -->
-      <div class="subject-card" data-category="core">
-        <div class="card-top">
-          <i class="fas fa-calculator card-icon"></i>
-          <span class="file-count">9 Files</span>
+    <section id="sems">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div class="sec-num solid">5</div>
+          <div><h2>The Whole Shelf</h2><p>Every semester's sketchbook — notes, papers and answers from 3rd to 7th.</p></div>
         </div>
-        <h3 class="card-title">Discrete Mathematical Structures</h3>
-        <div class="pdf-grid">
-          <a href="DMS/DMS-M1.pdf" class="pdf-link" download>Module 1</a>
-          <a href="DMS/DMS-M2.pdf" class="pdf-link" download>Module 2</a>
-          <a href="DMS/DMS-M3.pdf" class="pdf-link" download>Module 3</a>
-          <a href="DMS/DMS-M4.pdf" class="pdf-link" download>Module 4</a>
-          <a href="DMS/DMS-PYQ.pdf" class="pdf-link" download>PYQ 1</a>
-          <a href="DMS/DMS-PYQ2.pdf" class="pdf-link" download>PYQ 2</a>
-          <a href="DMS/DMS-PYQ3.pdf" class="pdf-link" download>PYQ 3</a>
-          <a href="DMS/DMS-MQP.pdf" class="pdf-link" download>MQP</a>
-          <a href="DMS/DMS-MPQ-S.pdf" class="pdf-link" download>MPQ-S</a>
-        </div>
+        <div class="books" id="books"></div>
       </div>
-
-      <!-- UHV -->
-      <div class="subject-card" data-category="elective">
-        <div class="card-top">
-          <i class="fas fa-heart card-icon"></i>
-          <span class="file-count">8 Files</span>
-        </div>
-        <h3 class="card-title">Universal Human Values</h3>
-        <div class="pdf-grid">
-          <a href="UHV/BUHK408.pdf" class="pdf-link" download>Module Notes</a>
-          <a href="UHV/BUHK408-regular-paper.pdf" class="pdf-link" download>Regular Paper</a>
-          <a href="UHV/UHV-IMP.pdf" class="pdf-link" download>Important</a>
-          <a href="UHV/UHV-MOD-1.pdf" class="pdf-link" download>Module 1</a>
-          <a href="UHV/UHV-MOD-2.pdf" class="pdf-link" download>Module 2</a>
-          <a href="UHV/UHV-MOD-3.pdf" class="pdf-link" download>Module 3</a>
-          <a href="UHV/UHV-MOD-4.pdf" class="pdf-link" download>Module 4</a>
-          <a href="UHV/UHV-MOD-5.pdf" class="pdf-link" download>Module 5</a>
-        </div>
-      </div>
-
     </section>
   </main>
 
-  <!-- Footer -->
   <footer>
-    <p>Crafted With Care ❤️ | <a href="mailto:hamidbinaejaz@gmail.com">hamidbinaejaz@gmail.com</a> | © 2025 SVIT</p>
+    <div class="wrap">
+      <div>
+        <div class="big">made with ☕︎ &amp; ✎<br/>for the 4th sem gang.</div>
+        <p>Helped you? Drop a ★ on the repo &amp; share it with your class.</p>
+      </div>
+      <div class="links">
+        <a class="btn solid" data-gh target="_blank" rel="noopener">★ Star on GitHub</a>
+        <a class="btn" data-issues target="_blank" rel="noopener">✉ Report a broken file</a>
+        <a class="btn ghost" href="#top">↑ Back to top</a>
+      </div>
+    </div>
   </footer>
 
-  <!-- Back to Top -->
-  <button class="back-top" id="backTop">
-    <i class="fas fa-arrow-up"></i>
-  </button>
+  <button class="fab" id="fab" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 11.2l18.6-8-4.3 17.4-5.5-5.1-3 3.9-.3-5.6z"/><path d="M8 13.8l13-10.6"/></svg></button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script>
-    // Ultra-smooth cursor with RAF
-    let mouseX = 0, mouseY = 0;
-    let cursorX = 0, cursorY = 0;
-    let dotX = 0, dotY = 0;
-    
-    const cursor = document.querySelector('.cursor');
-    const cursorDot = document.querySelector('.cursor-dot');
+  <div class="modal" id="viewerModal" role="dialog" aria-modal="true" aria-label="PDF preview">
+    <div class="viewer sk" tabindex="-1">
+      <div class="viewer-bar">
+        <button class="icon-btn" id="vPrev" aria-label="Previous file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4.5c-2.6 2.4-5 4.9-7.3 7.5 2.3 2.6 4.8 5 7.3 7.4"/></svg></button>
+        <button class="icon-btn" id="vNext" aria-label="Next file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5c2.6 2.4 5 4.9 7.3 7.5-2.3 2.6-4.8 5-7.3 7.4"/></svg></button>
+        <div class="ttl" id="vTitle"></div>
+        <a class="btn sm" id="vOpen" target="_blank" rel="noopener">↗ New tab</a>
+        <a class="btn sm solid" id="vDl" download>⬇ Download</a>
+        <button class="icon-btn" id="vClose" aria-label="Close preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 5.3c4.6 4.3 9.2 9 14 13.6M18.8 5c-4.5 4.7-9 9.4-13.7 14"/></svg></button>
+      </div>
+      <div class="viewer-frame"><div class="loading" id="vLoading"><span>flipping pages… ✎</span></div><iframe id="vFrame" title="PDF preview"></iframe></div>
+    </div>
+  </div>
 
-    document.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-    });
+  <div class="modal" id="paletteModal" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="palette sk">
+      <div class="palette-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10.5 3.6c4-.2 6.9 2.9 6.7 6.8-.2 3.7-3.2 6.4-6.9 6.3-3.8-.2-6.6-3.2-6.4-7 .2-3.4 3-6 6.6-6.1z"/><path d="M15.6 15.8l5 4.9"/></svg><input id="pIn" type="text" placeholder="try: bda m3 · cns pyq · lab…" autocomplete="off" spellcheck="false" aria-label="Search files" /></div>
+      <ul class="palette-list" id="pList" role="listbox"></ul>
+      <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+    </div>
+  </div>
 
-    function animateCursor() {
-      // Smooth cursor follow
-      cursorX += (mouseX - cursorX) * 0.15;
-      cursorY += (mouseY - cursorY) * 0.15;
-      dotX += (mouseX - dotX) * 0.25;
-      dotY += (mouseY - dotY) * 0.25;
-
-      cursor.style.transform = `translate(${cursorX - 20}px, ${cursorY - 20}px)`;
-      cursorDot.style.transform = `translate(${dotX - 4}px, ${dotY - 4}px)`;
-
-      requestAnimationFrame(animateCursor);
-    }
-    animateCursor();
-
-    // Cursor expand on hover
-    const interactives = document.querySelectorAll('a, button, .pdf-link, .filter-chip');
-    interactives.forEach(el => {
-      el.addEventListener('mouseenter', () => cursor.classList.add('expand'));
-      el.addEventListener('mouseleave', () => cursor.classList.remove('expand'));
-    });
-
-    // Progress bar - ultra smooth
-    let progressTicking = false;
-    function updateProgress() {
-      const winScroll = document.documentElement.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = (winScroll / height) * 100;
-      document.querySelector('.progress-bar').style.width = scrolled + '%';
-      progressTicking = false;
-    }
-
-    window.addEventListener('scroll', () => {
-      if (!progressTicking) {
-        requestAnimationFrame(updateProgress);
-        progressTicking = true;
-      }
-    }, { passive: true });
-
-    // Navbar auto-hide
-    let lastScroll = 0;
-    const navbar = document.querySelector('.navbar');
-
-    window.addEventListener('scroll', () => {
-      const currentScroll = window.pageYOffset;
-      
-      if (currentScroll > 80) {
-        navbar.classList.add('scrolled');
-      } else {
-        navbar.classList.remove('scrolled');
-      }
-
-      if (currentScroll > lastScroll && currentScroll > 200) {
-        navbar.classList.add('hidden');
-      } else {
-        navbar.classList.remove('hidden');
-      }
-      
-      lastScroll = currentScroll;
-    }, { passive: true });
-
-    // Theme toggle
-    const themeBtn = document.getElementById('themeBtn');
-    const themeIcon = themeBtn.querySelector('i');
-
-    themeBtn.addEventListener('click', () => {
-      document.body.classList.toggle('light-mode');
-      const isLight = document.body.classList.contains('light-mode');
-      themeIcon.className = isLight ? 'fas fa-moon' : 'fas fa-sun';
-    });
-
-    // Scroll reveal with Intersection Observer
-    const revealOptions = {
-      threshold: 0.15,
-      rootMargin: '0px 0px -100px 0px'
-    };
-
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry, idx) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => {
-            entry.target.classList.add('reveal');
-          }, idx * 150);
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, revealOptions);
-
-    document.querySelectorAll('.subject-card').forEach(card => {
-      revealObserver.observe(card);
-    });
-
-    // Back to top
-    const backTop = document.getElementById('backTop');
-
-    window.addEventListener('scroll', () => {
-      if (window.pageYOffset > 500) {
-        backTop.classList.add('visible');
-      } else {
-        backTop.classList.remove('visible');
-      }
-    }, { passive: true });
-
-    backTop.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-    // Search - debounced
-    const searchInput = document.getElementById('searchInput');
-    const cards = document.querySelectorAll('.subject-card');
-    const pdfLinks = document.querySelectorAll('.pdf-link');
-
-    let searchTimer;
-    searchInput.addEventListener('input', (e) => {
-      clearTimeout(searchTimer);
-      searchTimer = setTimeout(() => {
-        const query = e.target.value.toLowerCase().trim();
-
-        if (query === '') {
-          pdfLinks.forEach(link => link.style.display = '');
-          cards.forEach(card => card.style.display = '');
-          return;
-        }
-
-        pdfLinks.forEach(link => {
-          const text = link.textContent.toLowerCase();
-          link.style.display = text.includes(query) ? '' : 'none';
-        });
-
-        cards.forEach(card => {
-          const visibleLinks = Array.from(card.querySelectorAll('.pdf-link'))
-            .filter(link => link.style.display !== 'none');
-          card.style.display = visibleLinks.length > 0 ? '' : 'none';
-        });
-      }, 250);
-    });
-
-    // Filter chips
-    const filterChips = document.querySelectorAll('.filter-chip');
-
-    filterChips.forEach(chip => {
-      chip.addEventListener('click', () => {
-        filterChips.forEach(c => c.classList.remove('active'));
-        chip.classList.add('active');
-
-        const filter = chip.dataset.filter;
-
-        cards.forEach(card => {
-          if (filter === 'all') {
-            card.style.display = '';
-          } else {
-            card.style.display = card.dataset.category === filter ? '' : 'none';
-          }
-        });
-      });
-    });
-
-    // Toast notification
-    const toast = document.getElementById('toast');
-
-    pdfLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        toast.classList.add('show');
-        setTimeout(() => {
-          toast.classList.remove('show');
-        }, 2500);
-      });
-    });
-
-    // Loading screen
-    window.addEventListener('load', () => {
-      setTimeout(() => {
-        document.querySelector('.loader').classList.add('hide');
-      }, 800);
-    });
-
-    // Mobile cursor disable
-    if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
-      cursor.style.display = 'none';
-      cursorDot.style.display = 'none';
-      document.body.style.cursor = 'auto';
-    }
-  </script>
-
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
 </body>
 </html>
