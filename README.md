@@ -9,7 +9,7 @@
 | **Analysis & Design of Algorithms** | BCS401 | 11 |
 | **Database Management Systems** | BCS403 | 8 |
 | **Discrete Mathematical Structures** | BCS405A | 8 |
-| **Artificial Intelligence** | BAD402 | 8 |
+| **Artificial Intelligence** | BAD402 | 7 |
 | **Biology for Engineers** | BBOC407 | 7 |
 | **Universal Human Values** | BUHK408 | 8 |
 
@@ -46,7 +46,7 @@ Question-Banks/<SUBJECT>/ important-question sets
 
 ### AI — Artificial Intelligence (BAD402)
 
-**Notes:** [Module 1 · Notes](AI/Notes/AI-Module-1-Notes.pdf) · [Module 2 · Notes](AI/Notes/AI-Module-2-Notes.pdf) · [Module 3 · Notes](AI/Notes/AI-Module-3-Notes.pdf) · [Module 4 · Notes](AI/Notes/AI-Module-4-Notes.pdf) · [Module 5 · Notes](AI/Notes/AI-Module-5-Notes.pdf) · [Module 5 · Handwritten](AI/Notes/AI-Module-5-Handwritten.pdf)
+**Notes:** [Module 1 · Notes](AI/Notes/AI-Module-1-Notes.pdf) · [Module 2 · Notes](AI/Notes/AI-Module-2-Notes.pdf) · [Module 3 · Notes](AI/Notes/AI-Module-3-Notes.pdf) · [Module 4 · Notes](AI/Notes/AI-Module-4-Notes.pdf) · [Module 5 · Handwritten](AI/Notes/AI-Module-5-Handwritten.pdf)
 
 **PYQs:** [June / July 2024](PYQs/AI/AI-BAD402-Jun-Jul2024.pdf) · [Model Paper](PYQs/AI/AI-BAD402-Model-Paper.pdf)
 
